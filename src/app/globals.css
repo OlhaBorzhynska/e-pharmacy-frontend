@@ -1,0 +1,67 @@
+@import "modern-normalize";
+
+:root {
+  --color-primary: #59b17a;
+  --color-primary-light: rgba(89, 177, 122, 0.1);
+  --color-background: #f7f8fa;
+  --color-surface: #fff;
+  --color-text-primary: #1d1e21;
+  --color-text-inverse: #fff;
+  --color-error: #e85050;
+  --color-accent: #ffc531;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  min-width: 320px;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: calc(100% - 32px);
+  max-width: 335px;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 768px) {
+  .container {
+    width: calc(100% - 64px);
+    max-width: 704px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .container {
+    width: calc(100% - 192px);
+    max-width: 1248px;
+  }
+}
