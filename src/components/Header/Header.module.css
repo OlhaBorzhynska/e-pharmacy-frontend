@@ -1,0 +1,375 @@
+.header {
+  position: relative;
+  z-index: 100;
+  padding: 16px 0;
+  transition: background-color 250ms ease;
+}
+
+.homeHeader {
+  background-color: #59b17a;
+}
+
+.innerHeader {
+  background-color: #f7f8fa;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  position: relative;
+  z-index: 102;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  width: 24px;
+  height: 24px;
+  color: #59b17a;
+}
+
+.homeHeader .logoIcon {
+  color: #fff;
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d1d1d;
+  white-space: nowrap;
+}
+
+.homeHeader .logoText {
+  color: #fff;
+}
+
+/* Header actions */
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cartButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  text-decoration: none;
+}
+
+.cartIcon {
+  width: 24px;
+  height: 24px;
+  color: #59b17a;
+}
+
+.homeHeader .cartIcon {
+  color: #fff;
+}
+
+.userAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #59b17a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.homeHeader .userAvatar {
+  background-color: #fff;
+  color: #59b17a;
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menuIcon {
+  width: 32px;
+  height: 32px;
+  color: #59b17a;
+  --color2: #59b17a;
+}
+
+.homeHeader .menuIcon {
+  color: #fff;
+  --color2: #fff;
+}
+
+.menuButtonOpen {
+  position: relative;
+  z-index: 102;
+}
+
+.menuButtonOpen .menuIcon {
+  color: #fff;
+  --color2: #fff;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: rgb(0 0 0 / 40%);
+  cursor: pointer;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+  height: 100dvh;
+  padding: 100px 20px 32px;
+  background-color: #59b17a;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 300ms ease,
+    visibility 300ms ease;
+}
+
+.menuOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.navigation {
+  width: 100%;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.navList li {
+  width: 100%;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.activeLink {
+  background-color: #fff;
+  color: #59b17a;
+}
+
+.authLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.registerLink,
+.loginLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.registerLink {
+  color: #fff;
+  background-color: transparent;
+}
+
+.loginLink {
+  color: #59b17a;
+  background-color: #fff;
+}
+
+@media screen and (min-width: 768px) {
+  .header {
+    padding: 24px 0;
+  }
+
+  .menu {
+    width: 334px;
+    padding: 120px 32px 40px;
+  }
+
+  .navList {
+    gap: 12px;
+  }
+
+  .navLink {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+
+  .authLinks {
+    gap: 16px;
+  }
+
+  .registerLink,
+  .loginLink {
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .header {
+    padding: 24px 0;
+  }
+
+  .headerContent {
+    gap: 40px;
+  }
+
+  .headerActions {
+    gap: 16px;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .backdrop {
+    display: none;
+  }
+
+  .menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .navigation {
+    width: auto;
+  }
+
+  .navList {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .navList li {
+    width: auto;
+  }
+
+  .navLink {
+    width: auto;
+    min-height: 40px;
+    padding: 10px 20px;
+    color: #1d1d1d;
+  }
+
+  .homeHeader .navLink {
+    color: #fff;
+  }
+
+  .activeLink {
+    color: #fff;
+    background-color: #59b17a;
+  }
+
+  .homeHeader .activeLink {
+    color: #59b17a;
+    background-color: #fff;
+  }
+
+  .authLinks {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .registerLink,
+  .loginLink {
+    min-width: 100px;
+    min-height: 44px;
+  }
+
+  .registerLink {
+    border-color: #59b17a;
+    color: #59b17a;
+  }
+
+  .loginLink {
+    border-color: #59b17a;
+    background-color: #59b17a;
+    color: #fff;
+  }
+
+  .homeHeader .registerLink {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .homeHeader .loginLink {
+    border-color: #fff;
+    background-color: #fff;
+    color: #59b17a;
+  }
+}

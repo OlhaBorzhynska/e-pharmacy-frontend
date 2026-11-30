@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import SharedLayout from "@/components/SharedLayout/SharedLayout";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -25,7 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.variable}>{children}</body>
+      <body className={inter.variable}>
+        <SharedLayout>{children}</SharedLayout>
+      </body>
     </html>
   );
 }
