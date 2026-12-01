@@ -59,44 +59,24 @@ const Header = ({
             <span className={css.logoText}>E-Pharmacy</span>
           </Link>
 
-          <div className={css.headerActions}>
-            {isAuthenticated && (
-              <>
-                <Link
-                  href="/cart"
-                  className={css.cartButton}
-                  aria-label="Shopping cart"
-                >
-                  <svg className={css.cartIcon} aria-hidden="true">
-                    <use href="/icons/sprite.svg#icon-shopping-cart" />
-                  </svg>
-                </Link>
-
-                <span className={css.userAvatar} title={userName}>
-                  {userInitial || "U"}
-                </span>
-              </>
-            )}
-
-            <button
-              type="button"
-              className={css.menuButton}
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation"
-            >
-              <svg className={css.menuIcon} aria-hidden="true">
-                <use
-                  href={
-                    isMenuOpen
-                      ? "/icons/sprite.svg#icon-close-btn"
-                      : "/icons/sprite.svg#icon-menu-btn"
-                  }
-                />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            className={css.menuButton}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <svg className={css.menuIcon} aria-hidden="true">
+              <use
+                href={
+                  isMenuOpen
+                    ? "/icons/sprite.svg#icon-close-btn"
+                    : "/icons/sprite.svg#icon-menu-btn"
+                }
+              />
+            </svg>
+          </button>
 
           {isMenuOpen && (
             <button
@@ -155,6 +135,24 @@ const Header = ({
                 </li>
               </ul>
             </nav>
+
+            {isAuthenticated && (
+              <div className={css.headerActions}>
+                <Link
+                  href="/cart"
+                  className={css.cartButton}
+                  aria-label="Shopping cart"
+                >
+                  <svg className={css.cartIcon} aria-hidden="true">
+                    <use href="/icons/sprite.svg#icon-shopping-cart" />
+                  </svg>
+                </Link>
+
+                <span className={css.userAvatar} title={userName}>
+                  {userInitial || "U"}
+                </span>
+              </div>
+            )}
 
             <div className={css.authLinks}>
               {isAuthenticated ? (
