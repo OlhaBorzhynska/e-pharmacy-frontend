@@ -1,23 +1,22 @@
 .header {
   position: relative;
   z-index: 100;
-  padding: 16px 0;
+  padding: 25px 0;
   transition: background-color 250ms ease;
 }
 
 .homeHeader {
-  background-color: #59b17a;
+  background-color: var(--color-primary);
 }
 
 .innerHeader {
-  background-color: #f7f8fa;
+  background-color: var(--color-background);
 }
 
 .headerContent {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 40px;
   position: relative;
   z-index: 102;
 }
@@ -25,37 +24,34 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  text-decoration: none;
+  gap: 12px;
 }
 
-.logoIcon {
-  width: 24px;
-  height: 24px;
-  color: #59b17a;
+.logoImage {
+  width: 32px;
+  height: 32px;
 }
 
-.homeHeader .logoIcon {
-  color: #fff;
+.homeHeader .logoImage {
+  filter: brightness(0) invert(1);
 }
 
 .logoText {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1d1d1d;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.03em;
   white-space: nowrap;
+  color: var(--color-text-primary);
 }
 
 .homeHeader .logoText {
-  color: #fff;
+  color: var(--color-surface);
 }
-
-/* Header actions */
 
 .headerActions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .cartButton {
@@ -64,17 +60,17 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  text-decoration: none;
+
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0 -1px 7px 0 rgba(71, 71, 71, 0.05);
+  border: 1px solid #f1f1f1;
 }
 
 .cartIcon {
-  width: 24px;
-  height: 24px;
-  color: #59b17a;
-}
-
-.homeHeader .cartIcon {
-  color: #fff;
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
 }
 
 .userAvatar {
@@ -84,16 +80,13 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #59b17a;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-}
+  background-color: var(--color-primary-light);
 
-.homeHeader .userAvatar {
-  background-color: #fff;
-  color: #59b17a;
+  color: var(--color-surface);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-primary);
 }
 
 .menuButton {
@@ -105,19 +98,25 @@
   padding: 4px;
   border: none;
   background: transparent;
-  cursor: pointer;
+
+  transition: transform 250ms ease;
+}
+
+.menuButton:hover,
+.menuButton:focus-visible {
+  transform: scale(1.05);
 }
 
 .menuIcon {
   width: 32px;
   height: 32px;
-  color: #59b17a;
-  --color2: #59b17a;
+  color: var(--color-primary);
+  --color2: var(--color-primary);
 }
 
 .homeHeader .menuIcon {
-  color: #fff;
-  --color2: #fff;
+  color: var(--color-surface);
+  --color2: var(--color-surface);
 }
 
 .menuButtonOpen {
@@ -126,8 +125,8 @@
 }
 
 .menuButtonOpen .menuIcon {
-  color: #fff;
-  --color2: #fff;
+  color: var(--color-surface);
+  --color2: var(--color-surface);
 }
 
 .backdrop {
@@ -137,8 +136,7 @@
   width: 100%;
   height: 100%;
   border: none;
-  background-color: rgb(0 0 0 / 40%);
-  cursor: pointer;
+  background-color: rgba(29, 30, 33, 0.45);
 }
 
 .menu {
@@ -148,10 +146,11 @@
   z-index: 101;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   width: 210px;
   height: 100dvh;
-  padding: 100px 20px 32px;
-  background-color: #59b17a;
+  padding: 31px 20px 40px;
+  background-color: var(--color-primary);
   transform: translateX(100%);
   visibility: hidden;
   transition:
@@ -164,6 +163,23 @@
   visibility: visible;
 }
 
+.closeMenuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  background-color: transparent;
+}
+
+.closeMenuIcon {
+  width: 32px;
+  height: 32px;
+}
+
 .navigation {
   width: 100%;
 }
@@ -171,99 +187,195 @@
 .navList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 3px;
   padding: 0;
   margin: 0;
-  list-style: none;
 }
 
 .navList li {
-  width: 100%;
+  position: relative;
+  width: fit-content;
+}
+
+.navList li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 8px;
+  background-color: var(--color-surface);
+  z-index: 1;
 }
 
 .navLink {
   display: flex;
   align-items: center;
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 30px;
-  color: #fff;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  padding: 8px 20px;
+  border: 8px solid transparent;
+  border-radius: 50px;
+  background-color: var(--color-surface);
+  color: #93939a;
+  font-weight: 400;
   font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
   transition:
     background-color 250ms ease,
-    color 250ms ease;
+    color 250ms ease,
+    border 250ms ease;
 }
 
 .activeLink {
-  background-color: #fff;
-  color: #59b17a;
+  background-color: transparent;
+  border: 8px solid var(--color-surface);
+  color: var(--color-surface);
 }
 
 .authLinks {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.registerLink,
-.loginLink {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border: 1px solid #fff;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    background-color 250ms ease,
-    color 250ms ease;
+  gap: 14px;
 }
 
 .registerLink {
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(241, 241, 241, 0.5);
+  border-radius: 60px;
   background-color: transparent;
+  padding: 13px 32px;
+  width: 119px;
+  height: 40px;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  color: #f1f1f1;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.registerLink:hover,
+.registerLink:focus-visible {
+  border-color: rgba(89, 177, 122, 0.5);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .loginLink {
-  color: #59b17a;
-  background-color: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  color: #f1f1f1;
+  text-decoration: none;
+
+  transition: transform 250ms ease;
+}
+
+.loginLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.loginLink:hover,
+.loginLink:focus-visible {
+  transform: scale(1.05);
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(241, 241, 241, 0.5);
+  border-radius: 60px;
+  background-color: transparent;
+  padding: 13px 32px;
+  width: 119px;
+  height: 40px;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1;
+  color: #f1f1f1;
+
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.logoutButton:hover,
+.logoutButton:focus {
+  border: rgba(89, 177, 122, 0.5);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
 }
 
 @media screen and (min-width: 768px) {
   .header {
-    padding: 24px 0;
+    padding: 28px 0;
+  }
+
+  .logo {
+    gap: 14px;
+  }
+
+  .logoImage {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logoText {
+    font-size: 20px;
+  }
+
+  .cartButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .userAvatar {
+    width: 44px;
+    height: 44px;
   }
 
   .menu {
     width: 334px;
-    padding: 120px 32px 40px;
-  }
-
-  .navList {
-    gap: 12px;
-  }
-
-  .navLink {
-    min-height: 48px;
-    padding: 12px 20px;
-    font-size: 16px;
+    padding: 39px 32px 64px;
   }
 
   .authLinks {
-    gap: 16px;
+    flex-direction: row;
+    justify-content: center;
   }
 
-  .registerLink,
-  .loginLink {
-    min-height: 48px;
-    font-size: 16px;
+  .registerLink {
+    height: 46px;
+  }
+
+  .logoutButton {
+    height: 46px;
   }
 }
 
@@ -278,6 +390,10 @@
 
   .headerActions {
     gap: 16px;
+  }
+
+  .closeMenuButton {
+    display: none;
   }
 
   .menuButton {
@@ -346,7 +462,8 @@
   }
 
   .registerLink,
-  .loginLink {
+  .loginLink,
+  .logoutButton {
     min-width: 100px;
     min-height: 44px;
   }

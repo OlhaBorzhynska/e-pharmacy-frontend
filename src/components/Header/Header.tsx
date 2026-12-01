@@ -3,20 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 import css from "./Header.module.css";
-import Image from "next/image";
 
 interface HeaderProps {
   isAuthenticated?: boolean;
   userName?: string;
+  onLogout?: () => void;
 }
 
-const Header = ({ isAuthenticated = false, userName = "" }: HeaderProps) => {
+const Header = ({
+  isAuthenticated = false,
+  userName = "",
+  onLogout,
+}: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+
   const isHomePage = pathname === "/" || pathname === "/home";
+
   const closeMenu = () => setIsMenuOpen(false);
+
+  const handleLogout = () => {
+    closeMenu();
+    onLogout?.();
+  };
 
   const getLinkClass = (href: string) => {
     const isActive =
@@ -37,11 +49,11 @@ const Header = ({ isAuthenticated = false, userName = "" }: HeaderProps) => {
         <div className={css.headerContent}>
           <Link href="/" className={css.logo} onClick={closeMenu}>
             <Image
-              src="/icons/logo.svg"
+              src="/icons/logo.png"
               alt="E-Pharmacy logo"
               width={32}
               height={32}
-              className={css.logoIcon}
+              className={css.logoImage}
             />
 
             <span className={css.logoText}>E-Pharmacy</span>
@@ -99,6 +111,17 @@ const Header = ({ isAuthenticated = false, userName = "" }: HeaderProps) => {
             id="mobile-navigation"
             className={`${css.menu} ${isMenuOpen ? css.menuOpen : ""}`}
           >
+            <button
+              type="button"
+              className={css.closeMenuButton}
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
+              <svg className={css.closeMenuIcon} aria-hidden="true">
+                <use href="/icons/sprite.svg#icon-close-btn" />
+              </svg>
+            </button>
+
             <nav className={css.navigation}>
               <ul className={css.navList}>
                 <li>
@@ -133,25 +156,35 @@ const Header = ({ isAuthenticated = false, userName = "" }: HeaderProps) => {
               </ul>
             </nav>
 
-            {!isAuthenticated && (
-              <div className={css.authLinks}>
-                <Link
-                  href="/register"
-                  className={css.registerLink}
-                  onClick={closeMenu}
+            <div className={css.authLinks}>
+              {isAuthenticated ? (
+                <button
+                  type="button"
+                  className={css.logoutButton}
+                  onClick={handleLogout}
                 >
-                  Register
-                </Link>
+                  Logout
+                </button>
+              ) : (
+                <>
+                  <Link
+                    href="/register"
+                    className={css.registerLink}
+                    onClick={closeMenu}
+                  >
+                    Register
+                  </Link>
 
-                <Link
-                  href="/login"
-                  className={css.loginLink}
-                  onClick={closeMenu}
-                >
-                  Login
-                </Link>
-              </div>
-            )}
+                  <Link
+                    href="/login"
+                    className={css.loginLink}
+                    onClick={closeMenu}
+                  >
+                    Login
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>
