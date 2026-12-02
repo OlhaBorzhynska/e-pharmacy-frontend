@@ -259,28 +259,11 @@
     color 250ms ease;
 }
 
-.homeHeader .registerLink {
-  border-color: rgba(241, 241, 241, 0.5);
-  color: #f1f1f1;
-}
-
-.innerHeader .registerLink {
-  border-color: rgba(89, 177, 122, 0.5);
-  color: var(--color-primary);
-}
-
 .homeHeader .registerLink:hover,
-.homeHeader .registerLink:focus-visible {
+.registerLink:focus-visible {
   border-color: rgba(89, 177, 122, 0.5);
   background-color: var(--color-surface);
   color: var(--color-primary);
-}
-
-.innerHeader .registerLink:hover,
-.innerHeader .registerLink:focus-visible {
-  border-color: rgba(241, 241, 241, 0.5);
-  background-color: var(--color-primary);
-  color: var(--color-surface);
 }
 
 .loginLink {
@@ -306,20 +289,12 @@
   bottom: -4px;
   width: 100%;
   height: 1px;
-  background-color: currentColor;
+  background-color: #f1f1f1;
 }
 
 .loginLink:hover,
 .loginLink:focus-visible {
   transform: scale(1.05);
-}
-
-.innerHeader .loginLink {
-  color: var(--color-primary);
-}
-
-.innerHeader .loginLink::after {
-  background-color: var(--color-primary);
 }
 
 .logoutButton {
@@ -344,23 +319,11 @@
     color 250ms ease;
 }
 
-.innerHeader .logoutButton {
-  border-color: rgba(89, 177, 122, 0.5);
-  color: var(--color-primary);
-}
-
-.homeHeader .logoutButton:hover,
-.homeHeader .logoutButton:focus-visible {
+.logoutButton:hover,
+.logoutButton:focus-visible {
   border-color: rgba(89, 177, 122, 0.5);
   background-color: var(--color-surface);
   color: var(--color-primary);
-}
-
-.innerHeader .logoutButton:hover,
-.innerHeader .logoutButton:focus-visible {
-  border-color: rgba(241, 241, 241, 0.5);
-  background-color: var(--color-primary);
-  color: var(--color-surface);
 }
 
 @media screen and (min-width: 768px) {
@@ -510,5 +473,69 @@
   .authLinks {
     flex-direction: row;
     gap: 14px;
+  }
+
+  .homeHeader .registerLink {
+    border-color: rgba(241, 241, 241, 0.5);
+    color: #f1f1f1;
+  }
+
+  .innerHeader .registerLink {
+    border-color: rgba(89, 177, 122, 0.5);
+    color: var(--color-primary);
+  }
+
+  .homeHeader .registerLink:hover,
+  .homeHeader .registerLink:focus-visible {
+    border-color: rgba(89, 177, 122, 0.5);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  .innerHeader .registerLink:hover,
+  .innerHeader .registerLink:focus-visible {
+    border-color: rgba(241, 241, 241, 0.5);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .homeHeader .loginLink {
+    color: #f1f1f1;
+  }
+
+  .homeHeader .loginLink::after {
+    background-color: #f1f1f1;
+  }
+
+  .innerHeader .loginLink {
+    color: var(--color-primary);
+  }
+
+  .innerHeader .loginLink::after {
+    background-color: var(--color-primary);
+  }
+
+  .homeHeader .logoutButton {
+    border-color: rgba(241, 241, 241, 0.5);
+    color: #f1f1f1;
+  }
+
+  .innerHeader .logoutButton {
+    border-color: rgba(89, 177, 122, 0.5);
+    color: var(--color-primary);
+  }
+
+  .homeHeader .logoutButton:hover,
+  .homeHeader .logoutButton:focus-visible {
+    border-color: rgba(89, 177, 122, 0.5);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  .innerHeader .logoutButton:hover,
+  .innerHeader .logoutButton:focus-visible {
+    border-color: rgba(241, 241, 241, 0.5);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
   }
 }
