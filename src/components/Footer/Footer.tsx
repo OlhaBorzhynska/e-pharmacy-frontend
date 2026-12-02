@@ -11,11 +11,11 @@ const Footer = () => {
           <div className={css.footerInfo}>
             <Link href="/" className={css.logo}>
               <Image
-                src="/icons/logo.svg"
+                src="/icons/logo.png"
                 alt="E-Pharmacy logo"
                 width={32}
                 height={32}
-                className={css.logoIcon}
+                className={css.logoImage}
               />
 
               <span className={css.logoText}>E-Pharmacy</span>
@@ -90,14 +90,16 @@ const Footer = () => {
         </div>
 
         <div className={css.footerBottom}>
-          <p className={css.copyright}>
+          <p className={`${css.copyright} ${css.borderClass}`}>
             © E-Pharmacy 2023. All Rights Reserved
           </p>
 
-          <div className={css.legalLinks}>
-            <Link href="#">Privacy Policy</Link>
-            <Link href="#">Terms & Conditions</Link>
-          </div>
+          <Link className={`${css.legalLinks} ${css.borderClass}`} href="#">
+            Privacy Policy
+          </Link>
+          <Link className={css.legalLinks} href="#">
+            Terms & Conditions
+          </Link>
         </div>
       </div>
     </footer>
