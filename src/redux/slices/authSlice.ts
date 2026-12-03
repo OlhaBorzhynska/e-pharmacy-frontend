@@ -1,0 +1,141 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import type { LoginCredentials, RegisterCredentials, User } from "@/types/auth";
+import * as authApi from "@/services/auth/authApi";
+import { removeToken, setToken } from "@/utils/tokenStorage";
+import axios from "axios";
+import { clearCart } from "./cartSlice";
+
+interface AuthState {
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+}
+
+const initialState: AuthState = {
+  user: null,
+  isAuthenticated: false,
+  isLoading: false,
+  error: null,
+};
+
+export const registerUser = createAsyncThunk(
+  "auth/register",
+  async (credentials: RegisterCredentials) => {
+    const response = await authApi.register(credentials);
+
+    return response.data.user;
+  },
+);
+
+export const loginUser = createAsyncThunk(
+  "auth/login",
+  async (credentials: LoginCredentials) => {
+    const response = await authApi.login(credentials);
+
+    setToken(response.data.token);
+
+    return response.data.user;
+  },
+);
+
+export const fetchCurrentUser = createAsyncThunk(
+  "auth/fetchCurrentUser",
+  async () => {
+    try {
+      const response = await authApi.getUserInfo();
+
+      return response.data.user;
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        removeToken();
+      }
+
+      throw error;
+    }
+  },
+);
+
+export const logoutUser = createAsyncThunk(
+  "auth/logout",
+  async (_, { dispatch }) => {
+    try {
+      await authApi.logout();
+    } finally {
+      removeToken();
+      dispatch(clearCart());
+    }
+  },
+);
+
+const authSlice = createSlice({
+  name: "auth",
+  initialState,
+  reducers: {
+    clearAuthError: (state) => {
+      state.error = null;
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(registerUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(registerUser.fulfilled, (state) => {
+        state.isLoading = false;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.error.message ?? "Registration failed";
+      })
+
+      .addCase(loginUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.error.message ?? "Login failed";
+      })
+
+      .addCase(fetchCurrentUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(fetchCurrentUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.error.message ?? "Failed to fetch user";
+      })
+
+      .addCase(logoutUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.isLoading = false;
+        state.user = null;
+        state.isAuthenticated = false;
+      })
+      .addCase(logoutUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.user = null;
+        state.isAuthenticated = false;
+        state.error = action.error.message ?? "Logout failed";
+      });
+  },
+});
+
+export const { clearAuthError } = authSlice.actions;
+
+export default authSlice.reducer;

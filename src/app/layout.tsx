@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import SharedLayout from "@/components/SharedLayout/SharedLayout";
+import Provider from "@/redux/Provider";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -11,6 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3000"),
   title: {
     default: "E-Pharmacy",
     template: "%s | E-Pharmacy",
@@ -27,7 +29,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.variable}>
-        <SharedLayout>{children}</SharedLayout>
+        <Provider>
+          <SharedLayout>{children}</SharedLayout>
+        </Provider>
       </body>
     </html>
   );
