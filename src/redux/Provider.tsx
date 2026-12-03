@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { Provider as ReduxProvider } from "react-redux";
 
 import { makeStore } from "./store";
-import { fetchCurrentUser } from "./slices/authSlice";
+import { fetchCurrentUser, setAuthInitialized } from "./slices/authSlice";
 import { fetchCart } from "./slices/cartSlice";
 import { getToken } from "@/utils/tokenStorage";
 
@@ -20,6 +20,7 @@ const Provider = ({ children }: ProviderProps) => {
       const token = getToken();
 
       if (!token) {
+        store.dispatch(setAuthInitialized());
         return;
       }
 
