@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SharedLayout from "@/components/SharedLayout/SharedLayout";
 import Provider from "@/redux/Provider";
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -32,6 +33,7 @@ export default function RootLayout({
         <Provider>
           <SharedLayout>{children}</SharedLayout>
         </Provider>
+        <Toaster position="top-right" />
       </body>
     </html>
   );

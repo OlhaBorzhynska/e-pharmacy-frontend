@@ -21,14 +21,26 @@ const initialState: AuthState = {
   error: null,
 };
 
-export const registerUser = createAsyncThunk(
-  "auth/register",
-  async (credentials: RegisterCredentials) => {
+export const registerUser = createAsyncThunk<
+  User,
+  RegisterCredentials,
+  { rejectValue: string }
+>("auth/register", async (credentials, { rejectWithValue }) => {
+  try {
     const response = await authApi.register(credentials);
-
     return response.data.user;
-  },
-);
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const message = error.response?.data?.message;
+
+      if (typeof message === "string") {
+        return rejectWithValue(message);
+      }
+    }
+
+    return rejectWithValue("Registration failed. Please try again.");
+  }
+});
 
 export const loginUser = createAsyncThunk(
   "auth/login",
@@ -92,7 +104,7 @@ const authSlice = createSlice({
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message ?? "Registration failed";
+        state.error = action.payload ?? "Registration failed";
       })
 
       .addCase(loginUser.pending, (state) => {

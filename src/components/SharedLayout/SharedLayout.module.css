@@ -7,3 +7,28 @@
 .main {
   flex-grow: 1;
 }
+
+.authContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.authHeader {
+  width: 100%;
+  padding: 16px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.authMain {
+  flex: 1;
+  width: 100%;
+}
