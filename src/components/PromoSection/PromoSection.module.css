@@ -1,0 +1,137 @@
+.section {
+  padding: 40px 0;
+}
+
+/* Promo banners */
+
+.bannersList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--color-primary-light);
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 100%;
+  background-color: rgba(231, 241, 237, 0.4);
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.bannerContent {
+  margin-top: 20px;
+}
+
+.bannerTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.bannerValue {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.bannerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Medicine stores */
+
+.storesSection {
+  margin-top: 40px;
+}
+
+.storesHeader {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.storesList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.storeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: var(--color-surface);
+}
+
+.storeName {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.storeAddress,
+.storePhone {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.storeStatus {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.open {
+  color: var(--color-primary);
+}
+
+.close {
+  color: var(--color-error);
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .bannersList,
+  .storesList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1440px) {
+  .bannersList,
+  .storesList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
