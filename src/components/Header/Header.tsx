@@ -5,21 +5,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { logoutUser } from "@/redux/slices/authSlice";
+
 import css from "./Header.module.css";
 
-interface HeaderProps {
-  isAuthenticated?: boolean;
-  userName?: string;
-  onLogout?: () => void;
-}
-
-const Header = ({
-  isAuthenticated = false,
-  userName = "",
-  onLogout,
-}: HeaderProps) => {
+const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const pathname = usePathname();
+  const dispatch = useAppDispatch();
+
+  const { user, isAuthenticated, isInitialized, isLoading } = useAppSelector(
+    (state) => state.auth,
+  );
+
+  const userName = user?.name ?? "";
+  const userInitial = userName.trim().charAt(0).toUpperCase();
 
   const isHomePage = pathname === "/" || pathname === "/home";
 
@@ -27,7 +29,7 @@ const Header = ({
 
   const handleLogout = () => {
     closeMenu();
-    onLogout?.();
+    void dispatch(logoutUser());
   };
 
   const getLinkClass = (href: string) => {
@@ -37,7 +39,9 @@ const Header = ({
     return isActive ? `${css.navLink} ${css.activeLink}` : css.navLink;
   };
 
-  const userInitial = userName.trim().charAt(0).toUpperCase();
+  const cartItems = useAppSelector((state) => state.cart.items);
+
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <header
@@ -136,16 +140,21 @@ const Header = ({
               </ul>
             </nav>
 
-            {isAuthenticated && (
+            {isInitialized && isAuthenticated && (
               <div className={css.headerActions}>
                 <Link
                   href="/cart"
                   className={css.cartButton}
                   aria-label="Shopping cart"
+                  onClick={closeMenu}
                 >
                   <svg className={css.cartIcon} aria-hidden="true">
                     <use href="/icons/sprite.svg#icon-shopping-cart" />
                   </svg>
+
+                  {cartCount > 0 && (
+                    <span className={css.cartBadge}>{cartCount}</span>
+                  )}
                 </Link>
 
                 <span className={css.userAvatar} title={userName}>
@@ -154,35 +163,38 @@ const Header = ({
               </div>
             )}
 
-            <div className={css.authLinks}>
-              {isAuthenticated ? (
-                <button
-                  type="button"
-                  className={css.logoutButton}
-                  onClick={handleLogout}
-                >
-                  Logout
-                </button>
-              ) : (
-                <>
-                  <Link
-                    href="/register"
-                    className={css.registerLink}
-                    onClick={closeMenu}
+            {isInitialized && (
+              <div className={css.authLinks}>
+                {isAuthenticated ? (
+                  <button
+                    type="button"
+                    className={css.logoutButton}
+                    onClick={handleLogout}
+                    disabled={isLoading}
                   >
-                    Register
-                  </Link>
+                    {isLoading ? "Logging out..." : "Logout"}
+                  </button>
+                ) : (
+                  <>
+                    <Link
+                      href="/register"
+                      className={css.registerLink}
+                      onClick={closeMenu}
+                    >
+                      Register
+                    </Link>
 
-                  <Link
-                    href="/login"
-                    className={css.loginLink}
-                    onClick={closeMenu}
-                  >
-                    Login
-                  </Link>
-                </>
-              )}
-            </div>
+                    <Link
+                      href="/login"
+                      className={css.loginLink}
+                      onClick={closeMenu}
+                    >
+                      Login
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
