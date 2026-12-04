@@ -1,0 +1,185 @@
+.loginSection {
+  width: 100%;
+  padding: 40px 0 60px;
+}
+
+.container {
+  width: calc(100% - 32px);
+  max-width: 335px;
+  margin: 0 auto;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.headingWrapper {
+  position: relative;
+}
+
+.title {
+  max-width: 280px;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.image {
+  position: absolute;
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  top: -25px;
+  right: 0;
+}
+
+.description {
+  max-width: 280px;
+  margin-top: 16px;
+  color: #93939a;
+  line-height: 1.5;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid rgba(29, 30, 33, 0.1);
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+}
+
+.field input:focus {
+  border-color: var(--color-primary);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field input::placeholder {
+  color: #93939a;
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 12px;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.registerText {
+  margin-top: 16px;
+  text-align: center;
+  color: #93939a;
+  font-size: 14px;
+}
+
+.registerLink {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+@media screen and (min-width: 768px) {
+  .loginSection {
+    padding: 60px 0 80px;
+  }
+
+  .container {
+    width: calc(100% - 64px);
+    max-width: 704px;
+  }
+
+  .title {
+    max-width: 500px;
+    font-size: 48px;
+  }
+
+  .image {
+    width: 150px;
+    top: -35px;
+  }
+
+  .description {
+    max-width: 400px;
+  }
+
+  .form {
+    max-width: 500px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .loginSection {
+    padding: 80px 0;
+  }
+
+  .container {
+    width: calc(100% - 192px);
+    max-width: 1248px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .intro {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .form {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+
+  .image {
+    width: 180px;
+    top: -45px;
+  }
+
+  .description {
+    font-size: 18px;
+  }
+}

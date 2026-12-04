@@ -37,3 +37,15 @@ export const registerValidationSchema = yup.object({
 });
 
 export type RegisterFormValues = yup.InferType<typeof registerValidationSchema>;
+
+export const loginValidationSchema = yup.object({
+  email: yup
+    .string()
+    .trim()
+    .email("Enter a valid email address")
+    .required("Email is required"),
+
+  password: yup.string().required("Password is required"),
+});
+
+export type LoginFormValues = yup.InferType<typeof loginValidationSchema>;

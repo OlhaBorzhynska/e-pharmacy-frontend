@@ -42,16 +42,29 @@ export const registerUser = createAsyncThunk<
   }
 });
 
-export const loginUser = createAsyncThunk(
-  "auth/login",
-  async (credentials: LoginCredentials) => {
+export const loginUser = createAsyncThunk<
+  User,
+  LoginCredentials,
+  { rejectValue: string }
+>("auth/login", async (credentials, { rejectWithValue }) => {
+  try {
     const response = await authApi.login(credentials);
 
     setToken(response.data.token);
 
     return response.data.user;
-  },
-);
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      const message = error.response?.data?.message;
+
+      if (typeof message === "string") {
+        return rejectWithValue(message);
+      }
+    }
+
+    return rejectWithValue("Login failed. Please try again.");
+  }
+});
 
 export const fetchCurrentUser = createAsyncThunk(
   "auth/fetchCurrentUser",
@@ -118,7 +131,7 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message ?? "Login failed";
+        state.error = action.payload ?? "Login failed";
       })
 
       .addCase(fetchCurrentUser.pending, (state) => {
