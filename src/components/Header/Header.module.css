@@ -375,16 +375,12 @@
 }
 
 @media screen and (min-width: 1440px) {
-  .header {
-    padding: 29px 0;
-  }
-
   .headerContent {
     gap: 0;
   }
 
   .logo {
-    margin-right: 248px;
+    margin-right: 268px;
     gap: 14px;
   }
 
@@ -448,7 +444,7 @@
     z-index: 2;
     width: auto;
     height: 40px;
-    padding: 8px 10px;
+    padding: 8px 20px;
     border: 8px solid transparent;
     border-radius: 50px;
     background-color: var(--color-surface);
