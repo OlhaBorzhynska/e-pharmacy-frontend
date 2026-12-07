@@ -3,8 +3,6 @@
   overflow: hidden;
 }
 
-/* Promo banner */
-
 .promo {
   display: flex;
   flex-direction: column;
@@ -14,55 +12,73 @@
   border-radius: 32px;
   background-color: var(--color-primary);
   overflow: hidden;
+  margin-bottom: 40px;
 }
 
 .content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  padding: 20px 0;
 }
 
 .title {
-  max-width: 280px;
-  font-size: 32px;
+  max-width: 288px;
   font-weight: 600;
-  line-height: 1.1;
-  color: var(--color-surface);
+  font-size: 28px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #f1f1f1;
+  margin-bottom: 20px;
 }
 
 .description {
-  max-width: 295px;
-  margin-top: 16px;
+  max-width: 291px;
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.4;
-  color: var(--color-surface);
+  line-height: 1.29;
+  color: #f1f1f1;
+  margin-bottom: 40px;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 24px;
+
+  border: 1px solid rgba(241, 241, 241, 0.5);
+  border-radius: 60px;
+  padding: 13px 26px;
+  background-color: transparent;
+  width: 154px;
+  height: 44px;
+
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.29;
+  color: #f1f1f1;
+  transition: background-color 250ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: #3f945f;
 }
 
 .imageWrapper {
   position: relative;
   flex-grow: 1;
-  min-height: 0;
-  width: 100%;
-  margin-top: 20px;
+  width: 295px;
+  height: 335px;
 }
 
 .image {
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center;
 }
-
-/* Features marquee */
 
 .features {
   width: 100%;
-  margin-top: 40px;
   overflow: hidden;
 }
 
@@ -86,8 +102,11 @@
   gap: 8px;
   flex-shrink: 0;
   white-space: nowrap;
+
+  font-weight: 600;
   font-size: 14px;
-  font-weight: 500;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 
@@ -112,75 +131,75 @@
   animation-play-state: paused;
 }
 
-/* Tablet */
-
 @media (min-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
   .promo {
-    height: 911px;
     padding: 40px 48px;
+    height: 911px;
+    margin-bottom: 64px;
+  }
+
+  .content {
+    padding: 64px 0;
   }
 
   .title {
-    max-width: 500px;
+    max-width: 608px;
     font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 24px;
   }
 
   .description {
-    max-width: 500px;
+    max-width: 488px;
     font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .button {
+    padding: 13px 42px;
+    width: 190px;
+    height: 44px;
   }
 
   .imageWrapper {
-    margin-top: 30px;
-  }
-
-  .features {
-    margin-top: 48px;
+    width: 608px;
+    height: 406px;
   }
 
   .feature {
     font-size: 16px;
+    line-height: 1.25;
   }
 }
-
-/* Desktop */
 
 @media (min-width: 1440px) {
   .promo {
     flex-direction: row;
-    align-items: center;
     justify-content: space-between;
-    height: 486px;
     padding: 40px 40px 40px 80px;
+    height: 486px;
   }
 
   .content {
-    max-width: 450px;
-    flex-shrink: 0;
+    flex: 1;
+    min-width: 0;
   }
 
   .title {
-    max-width: 420px;
-    font-size: 48px;
-  }
-
-  .description {
-    max-width: 400px;
+    max-width: 501px;
   }
 
   .imageWrapper {
-    width: 50%;
-    height: 100%;
-    flex-grow: 0;
-    margin-top: 0;
-  }
-
-  .features {
-    margin-top: 56px;
+    width: 608px;
+    height: 406px;
+    flex: 0 0 608px;
+    margin: 0;
   }
 }
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .track {

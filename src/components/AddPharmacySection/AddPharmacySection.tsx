@@ -15,10 +15,9 @@ const AddPharmacySection = () => {
   return (
     <section className={css.section}>
       <div className="container">
-        {/* Promo banner */}
         <div className={css.promo}>
           <div className={css.content}>
-            <h2 className={css.title}>Add your local pharmacy online now</h2>
+            <h2 className={css.title}>Add the medicines you need online now</h2>
 
             <p className={css.description}>
               Enjoy the convenience of having your prescriptions filled from
