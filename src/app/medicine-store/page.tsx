@@ -84,17 +84,47 @@ const MedicineStorePage = () => {
 
               return (
                 <li className={css.storeCard} key={store._id}>
+                  <span className={css.decoration} aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+
                   <h2 className={css.storeName}>{store.name}</h2>
 
-                  <address className={css.storeAddress}>
-                    {store.address}, {store.city}
-                  </address>
+                  <p className={css.storeAddress}>
+                    <svg className={css.infoIcon}>
+                      <use href="/icons/sprite.svg#icon-map-pin" />
+                    </svg>
+                    <span>
+                      {store.address}, {store.city}
+                    </span>
+                  </p>
 
-                  <a className={css.storePhone} href={`tel:${store.phone}`}>
-                    {store.phone}
-                  </a>
+                  <p className={css.storePhone}>
+                    <svg className={css.infoIcon}>
+                      <use href="/icons/sprite.svg#icon-phone" />
+                    </svg>
+                    <span>{store.phone}</span>
+                  </p>
 
                   <div className={css.cardFooter}>
+                    <a
+                      className={css.visitButton}
+                      href={mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit Store
+                    </a>
+
+                    <div className={css.storeRating}>
+                      <svg className={css.ratingIcon}>
+                        <use href="/icons/sprite.svg#icon-Star" />
+                      </svg>
+                      <span>{store.rating}</span>
+                    </div>
+
                     <span
                       className={`${css.status} ${
                         store.status === "OPEN"
@@ -104,35 +134,7 @@ const MedicineStorePage = () => {
                     >
                       {store.status}
                     </span>
-
-                    <div
-                      className={css.rating}
-                      aria-label={`Rating: ${store.rating} out of 5`}
-                    >
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <span
-                          className={
-                            index < Math.round(store.rating)
-                              ? css.starFilled
-                              : css.star
-                          }
-                          key={index}
-                          aria-hidden="true"
-                        >
-                          ★
-                        </span>
-                      ))}
-                    </div>
                   </div>
-
-                  <a
-                    className={css.visitButton}
-                    href={mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit Store
-                  </a>
                 </li>
               );
             })}
