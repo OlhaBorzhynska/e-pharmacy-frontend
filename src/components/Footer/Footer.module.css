@@ -64,15 +64,16 @@
 }
 
 .footerNavList a {
+  display: inline-block;
   font-weight: 600;
   font-size: 14px;
   line-height: 1.29;
-  transition: opacity 250ms ease;
+  transition: transform 250ms ease;
 }
 
 .footerNavList a:hover,
 .footerNavList a:focus-visible {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .socialMedia {
