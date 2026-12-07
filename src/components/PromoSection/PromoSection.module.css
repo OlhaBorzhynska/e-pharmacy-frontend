@@ -1,79 +1,110 @@
 .section {
-  padding: 40px 0;
+  padding: 40px 0 40px;
 }
-
-/* Promo banners */
 
 .bannersList {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 
 .banner {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-  border-radius: 20px;
-  background-color: var(--color-primary-light);
+  gap: 14px;
+  border: 1.15px solid #f1f1f1;
+  border-radius: 27px;
+  padding: 14px 18px;
+  width: 335px;
+  box-shadow: 0 -1px 14px 0 rgba(29, 30, 33, 0.02);
+  background: #fdfdfd;
+}
+
+.bannerContent {
+  display: flex;
+  gap: 14px;
+  align-items: center;
 }
 
 .number {
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 54px;
   height: 54px;
   flex-shrink: 0;
   border-radius: 100%;
   background-color: rgba(231, 241, 237, 0.4);
-  color: var(--color-primary);
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1;
-}
 
-.bannerContent {
-  margin-top: 20px;
+  color: var(--color-primary);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
 }
 
 .bannerTitle {
-  font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #252539;
+}
+
+.bannerContentActive {
+  display: flex;
+  gap: 30px;
+  align-items: flex-end;
 }
 
 .bannerValue {
-  margin-top: 8px;
-  font-size: 32px;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #252539;
+  margin-bottom: -6px;
 }
 
 .bannerButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 20px;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #93939a;
+  transition: color 250ms ease;
 }
 
-/* Medicine stores */
+.bannerButton:hover,
+.bannerButton:focus-visible {
+  color: var(--color-primary);
+}
 
 .storesSection {
-  margin-top: 40px;
+  margin-top: 80px;
 }
 
 .storesHeader {
-  margin-bottom: 24px;
+  margin-bottom: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 .title {
-  font-size: 28px;
   font-weight: 600;
+  font-size: 28px;
+  line-height: 1.14286;
+  color: var(--color-text-primary);
+  max-width: 291px;
 }
 
 .description {
-  margin-top: 12px;
+  font-weight: 400;
   font-size: 14px;
+  line-height: 1.28571;
+  text-align: center;
+  color: #93939a;
 }
 
 .storesList {
@@ -83,55 +114,292 @@
 }
 
 .storeCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  padding: 20px;
-  border-radius: 16px;
-  background-color: var(--color-surface);
+  gap: 20px;
+  border: 1.15px solid #f1f1f1;
+  border-radius: 27px;
+  padding: 32px;
+  width: 335px;
+  min-height: 210px;
+  background: #e7f1ed;
+  transition: border-color 250ms ease;
+}
+
+.storeCard:hover {
+  border-color: var(--color-primary);
+}
+
+.decoration {
+  position: absolute;
+  right: -45px;
+  bottom: -20px;
+  z-index: -1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+
+.decoration span {
+  display: block;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 20px 0 0 20px;
+  background: rgba(89, 177, 122, 0.08);
+}
+
+.decoration span:nth-child(1) {
+  width: 130px;
+}
+
+.decoration span:nth-child(2) {
+  width: 180px;
+}
+
+.decoration span:nth-child(3) {
+  width: 140px;
+}
+
+.storeCardHeader {
+  display: flex;
+  justify-content: space-between;
 }
 
 .storeName {
-  font-size: 18px;
   font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.storeAddress,
-.storePhone {
+.storeMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.storeRating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
   font-size: 14px;
+  line-height: 1.29;
   color: var(--color-text-primary);
 }
 
+.ratingIcon {
+  width: 16px;
+  height: 16px;
+  fill: #ffc531;
+}
+
 .storeStatus {
-  align-self: flex-start;
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+  padding: 8px 16px;
+  width: 65px;
+  height: 34px;
+
   font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .open {
   color: var(--color-primary);
+  background-color: rgba(89, 177, 122, 0.1);
 }
 
 .close {
   color: var(--color-error);
+  background-color: rgba(232, 80, 80, 0.1);
 }
 
-/* Tablet */
+.storeDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
-@media (min-width: 768px) {
-  .bannersList,
+.storeInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 126px;
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.28571;
+  color: #93939a;
+}
+
+.infoIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+@media screen and (min-width: 768px) {
+  .section {
+    padding: 64px 0 60px;
+  }
+
+  .bannersList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .banner {
+    width: 321px;
+  }
+
+  .number {
+    width: 74px;
+    height: 74px;
+    font-size: 28px;
+  }
+
+  .bannerTitle {
+    font-size: 20px;
+  }
+
+  .bannerContentActive {
+    gap: 28px;
+  }
+
+  .bannerValue {
+    font-size: 36px;
+  }
+
+  .storesSection {
+    margin-top: 120px;
+  }
+
+  .storesHeader {
+    margin-bottom: 64px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1.2;
+    max-width: 600px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
   .storesList {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .storeCard {
+    gap: 34px;
+    padding: 40px 24px 40px 40px;
+    width: 344px;
+    min-height: 240px;
+  }
+
+  .decoration {
+    gap: 10px;
+  }
+
+  .decoration span {
+    height: 42px;
+  }
+
+  .decoration span:nth-child(1) {
+    width: 110px;
+  }
+
+  .decoration span:nth-child(2) {
+    width: 170px;
+  }
+
+  .decoration span:nth-child(3) {
+    width: 130px;
+  }
+
+  .storeName {
+    font-size: 20px;
+    max-width: 150px;
+  }
+
+  .storeDetails {
+    gap: 14px;
+  }
+
+  .storeInfo {
+    max-width: 140px;
+    font-size: 16px;
+    line-height: 1.25;
   }
 }
 
-/* Desktop */
-
-@media (min-width: 1440px) {
+@media screen and (min-width: 1440px) {
   .bannersList,
   .storesList {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+  }
+
+  .storesHeader {
+    margin-bottom: 40px;
+  }
+
+  .storesList {
+    gap: 38px 36px;
+  }
+
+  .storeCard {
+    min-height: 244px;
+    padding: 40px;
+    width: 392px;
+  }
+
+  .decoration span:nth-child(1) {
+    width: 140px;
+  }
+
+  .decoration span:nth-child(2) {
+    width: 190px;
+  }
+
+  .decoration span:nth-child(3) {
+    width: 150px;
+  }
+
+  .storeName {
+    max-width: 160px;
+  }
+
+  .storeStatus {
+    width: 71px;
   }
 }

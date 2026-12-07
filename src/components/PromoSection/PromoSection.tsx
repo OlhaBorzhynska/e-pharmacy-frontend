@@ -55,25 +55,25 @@ const PromoSection = () => {
   return (
     <section className={css.section}>
       <div className="container">
-        {/* Promo banners */}
         <ul className={css.bannersList}>
           {banners.map(({ id, title, value, buttonText, href }) => (
             <li className={css.banner} key={id}>
-              <span className={css.number}>{id}</span>
-
               <div className={css.bannerContent}>
-                <h3 className={css.bannerTitle}>{title}</h3>
-                <p className={css.bannerValue}>{value}</p>
-              </div>
+                <span className={css.number}>{id}</span>
 
-              <Link className={css.bannerButton} href={href}>
-                {buttonText}
-              </Link>
+                <h3 className={css.bannerTitle}>{title}</h3>
+              </div>
+              <div className={css.bannerContentActive}>
+                <p className={css.bannerValue}>{value}</p>
+
+                <Link className={css.bannerButton} href={href}>
+                  {buttonText}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>
 
-        {/* Medicine stores */}
         <div className={css.storesSection}>
           <div className={css.storesHeader}>
             <h2 className={css.title}>Your Nearest Medicine Store</h2>
@@ -96,21 +96,50 @@ const PromoSection = () => {
               {stores.slice(0, 6).map((store) => (
                 <li key={store._id}>
                   <Link className={css.storeCard} href="/medicine-store">
-                    <h3 className={css.storeName}>{store.name}</h3>
-
-                    <p className={css.storeAddress}>
-                      {store.address}, {store.city}
-                    </p>
-
-                    <p className={css.storePhone}>{store.phone}</p>
-
-                    <span
-                      className={`${css.storeStatus} ${
-                        store.status === "OPEN" ? css.open : css.close
-                      }`}
-                    >
-                      {store.status}
+                    <span className={css.decoration} aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
                     </span>
+
+                    <div className={css.storeCardHeader}>
+                      <h3 className={css.storeName}>{store.name}</h3>
+
+                      <div className={css.storeMeta}>
+                        <div className={css.storeRating}>
+                          <svg className={css.ratingIcon}>
+                            <use href="/icons/sprite.svg#icon-Star" />
+                          </svg>
+                          <span>{store.rating}</span>
+                        </div>
+
+                        <span
+                          className={`${css.storeStatus} ${
+                            store.status === "OPEN" ? css.open : css.close
+                          }`}
+                        >
+                          {store.status}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className={css.storeDetails}>
+                      <p className={css.storeInfo}>
+                        <svg className={css.infoIcon}>
+                          <use href="/icons/sprite.svg#icon-map-pin" />
+                        </svg>
+                        <span>
+                          {store.address}, {store.city}
+                        </span>
+                      </p>
+
+                      <p className={css.storeInfo}>
+                        <svg className={css.infoIcon}>
+                          <use href="/icons/sprite.svg#icon-phone" />
+                        </svg>
+                        <span>{store.phone}</span>
+                      </p>
+                    </div>
                   </Link>
                 </li>
               ))}
