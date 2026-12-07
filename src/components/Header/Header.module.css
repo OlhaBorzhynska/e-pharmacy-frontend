@@ -278,9 +278,7 @@
 
 .homeHeader .registerLink:hover,
 .registerLink:focus-visible {
-  border-color: rgba(89, 177, 122, 0.5);
-  background-color: var(--color-surface);
-  color: var(--color-primary);
+  background-color: #3f945f;
 }
 
 .loginLink {
@@ -338,9 +336,7 @@
 
 .logoutButton:hover,
 .logoutButton:focus-visible {
-  border-color: rgba(89, 177, 122, 0.5);
-  background-color: var(--color-surface);
-  color: var(--color-primary);
+  background-color: #3f945f;
 }
 
 @media screen and (min-width: 768px) {
@@ -500,9 +496,7 @@
 
   .homeHeader .registerLink:hover,
   .homeHeader .registerLink:focus-visible {
-    border-color: rgba(89, 177, 122, 0.5);
-    background-color: var(--color-surface);
-    color: var(--color-primary);
+    background-color: #3f945f;
   }
 
   .innerHeader .registerLink:hover,
@@ -540,9 +534,7 @@
 
   .homeHeader .logoutButton:hover,
   .homeHeader .logoutButton:focus-visible {
-    border-color: rgba(89, 177, 122, 0.5);
-    background-color: var(--color-surface);
-    color: var(--color-primary);
+    background-color: #3f945f;
   }
 
   .innerHeader .logoutButton:hover,
