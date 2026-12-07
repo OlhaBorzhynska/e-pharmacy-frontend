@@ -93,56 +93,67 @@ const PromoSection = () => {
 
           {!isLoading && !error && stores.length > 0 && (
             <ul className={css.storesList}>
-              {stores.slice(0, 6).map((store) => (
-                <li key={store._id}>
-                  <Link className={css.storeCard} href="/medicine-store">
-                    <span className={css.decoration} aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </span>
+              {stores.slice(0, 6).map((store) => {
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${store.address}, ${store.city}`,
+                )}`;
 
-                    <div className={css.storeCardHeader}>
-                      <h3 className={css.storeName}>{store.name}</h3>
+                return (
+                  <li key={store._id}>
+                    <a
+                      className={css.storeCard}
+                      href={mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className={css.decoration} aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
 
-                      <div className={css.storeMeta}>
-                        <div className={css.storeRating}>
-                          <svg className={css.ratingIcon}>
-                            <use href="/icons/sprite.svg#icon-Star" />
-                          </svg>
-                          <span>{store.rating}</span>
+                      <div className={css.storeCardHeader}>
+                        <h3 className={css.storeName}>{store.name}</h3>
+
+                        <div className={css.storeMeta}>
+                          <div className={css.storeRating}>
+                            <svg className={css.ratingIcon}>
+                              <use href="/icons/sprite.svg#icon-Star" />
+                            </svg>
+                            <span>{store.rating}</span>
+                          </div>
+
+                          <span
+                            className={`${css.storeStatus} ${
+                              store.status === "OPEN" ? css.open : css.close
+                            }`}
+                          >
+                            {store.status}
+                          </span>
                         </div>
-
-                        <span
-                          className={`${css.storeStatus} ${
-                            store.status === "OPEN" ? css.open : css.close
-                          }`}
-                        >
-                          {store.status}
-                        </span>
                       </div>
-                    </div>
 
-                    <div className={css.storeDetails}>
-                      <p className={css.storeInfo}>
-                        <svg className={css.infoIcon}>
-                          <use href="/icons/sprite.svg#icon-map-pin" />
-                        </svg>
-                        <span>
-                          {store.address}, {store.city}
-                        </span>
-                      </p>
+                      <div className={css.storeDetails}>
+                        <p className={css.storeInfo}>
+                          <svg className={css.infoIcon}>
+                            <use href="/icons/sprite.svg#icon-map-pin" />
+                          </svg>
+                          <span>
+                            {store.address}, {store.city}
+                          </span>
+                        </p>
 
-                      <p className={css.storeInfo}>
-                        <svg className={css.infoIcon}>
-                          <use href="/icons/sprite.svg#icon-phone" />
-                        </svg>
-                        <span>{store.phone}</span>
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
+                        <p className={css.storeInfo}>
+                          <svg className={css.infoIcon}>
+                            <use href="/icons/sprite.svg#icon-phone" />
+                          </svg>
+                          <span>{store.phone}</span>
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
