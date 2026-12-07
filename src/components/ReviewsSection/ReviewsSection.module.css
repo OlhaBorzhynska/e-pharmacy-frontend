@@ -1,23 +1,25 @@
 .section {
-  padding: 40px 0;
+  padding: 40px 0 80px;
 }
 
 .header {
-  margin-bottom: 24px;
+  margin-bottom: 64px;
+  text-align: center;
 }
 
 .title {
   margin-bottom: 14px;
-  font-size: 28px;
   font-weight: 600;
+  font-size: 28px;
   line-height: 1.14;
-  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
 }
 
 .description {
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+  line-height: 1.29;
+  color: #93939a;
 }
 
 .reviewsList {
@@ -27,40 +29,62 @@
 }
 
 .reviewCard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-height: 280px;
-  padding: 24px;
-  border-radius: 20px;
-  background-color: var(--color-background);
+  align-items: center;
+  border: 1px solid #f1f1f1;
+  border-radius: 27px;
+  padding: 54px 16px 32px;
+  width: 335px;
+  min-height: 232px;
+  background: #fdfdfd;
+  text-align: center;
+  transition: transform 250ms ease;
+}
+
+.reviewCard:hover,
+.reviewCard:focus-visible {
+  transform: scale(1.03);
 }
 
 .avatar {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 16px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
   border-radius: 50%;
-  background-color: var(--color-primary-light);
-  color: var(--color-primary);
-  font-size: 16px;
-  font-weight: 600;
+  background-color: var(--color-primary);
+  box-shadow: 0 -1px 7px 0 rgba(71, 71, 71, 0.05);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  fill: currentColor;
 }
 
 .name {
-  margin-bottom: 12px;
-  font-size: 18px;
+  margin-bottom: 16px;
   font-weight: 600;
-  line-height: 1.3;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
 }
 
 .testimonial {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-text-primary);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #93939a;
 }
 
 .reviewCard2,
@@ -70,21 +94,29 @@
 
 @media screen and (min-width: 768px) {
   .section {
-    padding: 60px 0;
+    padding: 60px 0 120px;
   }
 
   .header {
-    margin-bottom: 32px;
+    margin-bottom: 88px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 1.25;
   }
 
   .reviewsList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
   }
 
   .reviewCard {
-    min-height: 300px;
-    padding: 24px;
+    width: 344px;
   }
 
   .reviewCard2 {
@@ -93,18 +125,15 @@
 }
 
 @media screen and (min-width: 1440px) {
-  .section {
-    padding: 80px 0;
-  }
-
   .reviewsList {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    gap: 28px;
   }
 
   .reviewCard {
-    min-height: 320px;
-    padding: 32px;
+    padding: 54px 28px 32px;
+    width: 382px;
   }
 
   .reviewCard3 {

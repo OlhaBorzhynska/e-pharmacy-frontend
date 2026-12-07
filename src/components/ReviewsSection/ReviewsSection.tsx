@@ -51,13 +51,9 @@ const ReviewsSection = () => {
                 key={review._id}
               >
                 <div className={css.avatar} aria-hidden="true">
-                  {review.name
-                    .split(" ")
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((part) => part[0])
-                    .join("")
-                    .toUpperCase()}
+                  <svg className={css.icon} aria-hidden="true">
+                    <use href="/icons/sprite.svg#icon-contact" />
+                  </svg>
                 </div>
 
                 <h3 className={css.name}>{review.name}</h3>
