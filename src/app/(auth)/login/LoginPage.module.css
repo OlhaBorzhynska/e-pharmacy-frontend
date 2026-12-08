@@ -1,73 +1,102 @@
 .loginSection {
   width: 100%;
-  padding: 40px 0 60px;
+  padding: 81px 0 191px;
+  position: relative;
+  overflow-x: clip;
 }
 
-.container {
-  width: calc(100% - 32px);
-  max-width: 335px;
-  margin: 0 auto;
+.decoration {
+  position: absolute;
+  right: -35px;
+  bottom: -20px;
+  z-index: -1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+
+.decoration span {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 60px 0 0 60px;
+  height: 47px;
+  background-color: rgba(89, 177, 122, 0.08);
+}
+
+.decoration span:nth-child(1) {
+  width: 162px;
+}
+
+.decoration span:nth-child(2) {
+  width: 222px;
+}
+
+.decoration span:nth-child(3) {
+  width: 172px;
 }
 
 .intro {
-  margin-bottom: 32px;
-}
-
-.headingWrapper {
+  margin-bottom: 20px;
   position: relative;
+  width: 335px;
 }
 
 .title {
-  max-width: 280px;
-  font-size: 32px;
-  line-height: 1.1;
   font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.accent {
+  color: var(--color-primary);
 }
 
 .image {
   position: absolute;
-  width: 100px;
+  width: 95px;
+  height: 93px;
   height: auto;
   object-fit: contain;
-  top: -25px;
-  right: 0;
-}
-
-.description {
-  max-width: 280px;
-  margin-top: 16px;
-  color: #93939a;
-  line-height: 1.5;
+  top: -56px;
+  right: 20px;
 }
 
 .fields {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 10px;
+  margin-bottom: 128px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.field label {
-  font-size: 14px;
-  font-weight: 500;
+  gap: 4px;
 }
 
 .field input {
-  width: 100%;
-  min-height: 44px;
-  padding: 12px;
   border: 1px solid rgba(29, 30, 33, 0.1);
-  border-radius: 8px;
+  border-radius: 60px;
+  padding: 13px 18px;
+  width: 335px;
+  height: 44px;
+  background: var(--color-surface);
   outline: none;
-  font: inherit;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
 }
 
-.field input:focus {
+.field input:focus,
+.field input:hover {
   border-color: var(--color-primary);
 }
 
@@ -76,25 +105,76 @@
 }
 
 .field input::placeholder {
-  color: #93939a;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(29, 30, 33, 0.6);
 }
 
 .error {
   color: var(--color-error);
-  font-size: 12px;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.passwordWrapper input {
+  padding-right: 46px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #93939a;
+  cursor: pointer;
+}
+
+.passwordToggle svg {
+  display: block;
+  fill: currentColor;
+  transition: color 250ms ease;
+}
+
+.btnLinkWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
 }
 
 .submitButton {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 24px;
+  border-radius: 60px;
+  padding: 13px 139px;
+  width: 335px;
+  height: 44px;
   border: none;
-  border-radius: 8px;
   background: var(--color-primary);
-  color: #fff;
-  font: inherit;
+
   font-weight: 500;
-  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.29;
+  color: var(--color-surface);
+  transition: background-color 250ms ease;
+}
+
+.submitButton:hover,
+.submitButton:focus-visible {
+  background-color: #3f945f;
 }
 
 .submitButton:disabled {
@@ -103,83 +183,112 @@
 }
 
 .registerText {
-  margin-top: 16px;
-  text-align: center;
-  color: #93939a;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(29, 30, 33, 0.4);
+  transition: color 250ms ease;
 }
 
-.registerLink {
+.registerText:hover,
+.registerText:focus-visible {
   color: var(--color-primary);
-  font-weight: 500;
-  text-decoration: underline;
 }
 
 @media screen and (min-width: 768px) {
   .loginSection {
-    padding: 60px 0 80px;
+    padding: 140px 0 250px;
   }
 
-  .container {
-    width: calc(100% - 64px);
-    max-width: 704px;
+  .decoration {
+    right: -70px;
+    bottom: 0;
+    gap: 15px;
+  }
+
+  .decoration span {
+    height: 71px;
+  }
+
+  .decoration span:nth-child(1) {
+    width: 246px;
+  }
+
+  .decoration span:nth-child(2) {
+    width: 336px;
+  }
+
+  .decoration span:nth-child(3) {
+    width: 276px;
+  }
+
+  .intro {
+    margin-bottom: 54px;
+    width: 614px;
   }
 
   .title {
-    max-width: 500px;
-    font-size: 48px;
+    font-size: 54px;
+    line-height: 1.1;
   }
 
   .image {
-    width: 150px;
-    top: -35px;
+    width: 179px;
+    height: 175px;
+    top: -104px;
+    right: 19px;
+    z-index: -2;
   }
 
-  .description {
-    max-width: 400px;
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 62px;
   }
 
-  .form {
-    max-width: 500px;
+  .field input {
+    width: 323px;
+  }
+
+  .error {
+    font-size: 12px;
+  }
+
+  .passwordWrapper {
+    width: 323px;
+  }
+
+  .btnLinkWrapper {
+    align-items: flex-start;
+  }
+
+  .submitButton {
+    padding: 13px 112px;
+    width: 323px;
+  }
+
+  .registerText {
+    margin-left: 95px;
   }
 }
 
 @media screen and (min-width: 1440px) {
   .loginSection {
-    padding: 80px 0;
+    padding: 198px 0 262px;
   }
 
-  .container {
-    width: calc(100% - 192px);
-    max-width: 1248px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 80px;
+  .decoration {
+    right: -55px;
+    bottom: -10px;
+    gap: 20px;
+  }
+
+  .desktopWrapper {
+    display: flex;
+    gap: 150px;
   }
 
   .intro {
-    grid-column: 1;
-    grid-row: 1;
     margin-bottom: 0;
-  }
-
-  .form {
-    grid-column: 2;
-    grid-row: 1;
-    max-width: none;
-  }
-
-  .title {
-    font-size: 64px;
-  }
-
-  .image {
-    width: 180px;
-    top: -45px;
-  }
-
-  .description {
-    font-size: 18px;
   }
 }
