@@ -91,7 +91,7 @@ const Footer = () => {
 
         <div className={css.footerBottom}>
           <p className={`${css.copyright} ${css.borderClass}`}>
-            © E-Pharmacy 2023. All Rights Reserved
+            © E-Pharmacy 2026. All Rights Reserved
           </p>
 
           <Link className={`${css.legalLinks} ${css.borderClass}`} href="#">

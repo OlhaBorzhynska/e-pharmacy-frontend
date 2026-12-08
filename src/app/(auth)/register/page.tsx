@@ -15,10 +15,12 @@ import {
 } from "@/validation/authValidation";
 
 import css from "./RegisterPage.module.css";
+import { useState } from "react";
 
 export default function RegisterPage() {
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const isLoading = useAppSelector((state) => state.auth.isLoading);
 
@@ -48,11 +50,19 @@ export default function RegisterPage() {
 
   return (
     <section className={css.registerSection}>
-      <div className={css.container}>
-        <div className={css.intro}>
-          <div className={css.headingWrapper}>
-            <h1 className={css.title}>Your medication, delivered</h1>
-
+      <span className={css.decoration} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </span>
+      <div className="container">
+        <div className={css.desktopWrapper}>
+          <div className={css.intro}>
+            <h1 className={css.title}>
+              Your medication, delivered Say goodbye to all{" "}
+              <span className={css.accent}>your healthcare</span> worries with
+              us
+            </h1>
             <Image
               src="/images/login-register-img.png"
               alt=""
@@ -63,89 +73,104 @@ export default function RegisterPage() {
             />
           </div>
 
-          <p className={css.description}>
-            Say goodbye to all your healthcare worries with us
-          </p>
-        </div>
-
-        <form className={css.form} onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div className={css.fields}>
-            <div className={css.field}>
-              <label htmlFor="name">Name</label>
-              <input
-                id="name"
-                type="text"
-                placeholder="Enter your name"
-                autoComplete="name"
-                {...register("name")}
-                aria-invalid={Boolean(errors.name)}
-              />
-              {errors.name && (
-                <span className={css.error}>{errors.name.message}</span>
-              )}
-            </div>
-
-            <div className={css.field}>
-              <label htmlFor="email">Email</label>
-              <input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                autoComplete="email"
-                {...register("email")}
-                aria-invalid={Boolean(errors.email)}
-              />
-              {errors.email && (
-                <span className={css.error}>{errors.email.message}</span>
-              )}
-            </div>
-
-            <div className={css.field}>
-              <label htmlFor="phone">Phone</label>
-              <input
-                id="phone"
-                type="tel"
-                placeholder="+380..."
-                autoComplete="tel"
-                {...register("phone")}
-                aria-invalid={Boolean(errors.phone)}
-              />
-              {errors.phone && (
-                <span className={css.error}>{errors.phone.message}</span>
-              )}
-            </div>
-
-            <div className={css.field}>
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="new-password"
-                {...register("password")}
-                aria-invalid={Boolean(errors.password)}
-              />
-              {errors.password && (
-                <span className={css.error}>{errors.password.message}</span>
-              )}
-            </div>
-          </div>
-
-          <button
-            className={css.submitButton}
-            type="submit"
-            disabled={isLoading}
+          <form
+            className={css.form}
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
           >
-            {isLoading ? "Registering..." : "Register"}
-          </button>
+            <div className={css.fields}>
+              <div className={css.field}>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="User Name"
+                  autoComplete="name"
+                  {...register("name")}
+                  aria-invalid={Boolean(errors.name)}
+                />
+                {errors.name && (
+                  <span className={css.error}>{errors.name.message}</span>
+                )}
+              </div>
 
-          <p className={css.loginText}>
-            Already have an account?{" "}
-            <Link href="/login" className={css.loginLink}>
-              Log in
-            </Link>
-          </p>
-        </form>
+              <div className={css.field}>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Email address"
+                  autoComplete="email"
+                  {...register("email")}
+                  aria-invalid={Boolean(errors.email)}
+                />
+                {errors.email && (
+                  <span className={css.error}>{errors.email.message}</span>
+                )}
+              </div>
+
+              <div className={css.field}>
+                <input
+                  id="phone"
+                  type="tel"
+                  placeholder="Phone number"
+                  autoComplete="tel"
+                  {...register("phone")}
+                  aria-invalid={Boolean(errors.phone)}
+                />
+                {errors.phone && (
+                  <span className={css.error}>{errors.phone.message}</span>
+                )}
+              </div>
+
+              <div className={css.field}>
+                <div className={css.passwordWrapper}>
+                  <input
+                    id="password"
+                    type={isPasswordVisible ? "text" : "password"}
+                    placeholder="Password"
+                    autoComplete="new-password"
+                    {...register("password")}
+                    aria-invalid={Boolean(errors.password)}
+                  />
+
+                  <button
+                    className={css.passwordToggle}
+                    type="button"
+                    onClick={() => setIsPasswordVisible((prev) => !prev)}
+                    aria-label={
+                      isPasswordVisible ? "Hide password" : "Show password"
+                    }
+                  >
+                    <svg width="16" height="16" aria-hidden="true">
+                      <use
+                        href={`/icons/sprite.svg#${
+                          isPasswordVisible ? "icon-eye" : "icon-eye-off"
+                        }`}
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                {errors.password && (
+                  <span className={css.error}>{errors.password.message}</span>
+                )}
+              </div>
+            </div>
+
+            <div className={css.btnLinkWrapper}>
+              <button
+                className={css.submitButton}
+                type="submit"
+                disabled={isLoading}
+              >
+                {isLoading ? "Registering..." : "Register"}
+              </button>
+
+              <Link href="/login" className={css.loginText}>
+                Already have an account?
+              </Link>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );

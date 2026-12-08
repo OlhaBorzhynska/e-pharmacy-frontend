@@ -22,15 +22,17 @@ const SharedLayout = ({ children }: SharedLayoutProps) => {
     return (
       <div className={css.authContainer}>
         <header className={css.authHeader}>
-          <Link href="/" className={css.logo}>
-            <Image
-              src="/icons/logo.png"
-              alt="E-Pharmacy logo"
-              width={32}
-              height={32}
-            />
-            <span>E-Pharmacy</span>
-          </Link>
+          <div className="container">
+            <Link href="/" className={css.logo}>
+              <Image
+                src="/icons/logo.png"
+                alt="E-Pharmacy logo"
+                width={32}
+                height={32}
+              />
+              <span>E-Pharmacy</span>
+            </Link>
+          </div>
         </header>
 
         <main className={css.authMain}>{children}</main>
