@@ -3,12 +3,22 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import { getProducts } from "@/services/products/productsApi";
 import type { Product } from "@/types/product";
+import type { RegisterCredentials } from "@/types/auth";
+
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
+import { registerUser } from "@/redux/slices/authSlice";
+
+import { registerValidationSchema } from "@/validation/authValidation";
+
 import Modal from "@/components/Modal/Modal";
+import RegisterModal from "@/components/RegisterModal/RegisterModal";
+import LoginModal from "@/components/LoginModal/LoginModal";
 
 import css from "./MedicinePage.module.css";
 
@@ -51,6 +61,20 @@ export default function MedicinePage() {
     (state) => state.cart,
   );
 
+  // Registration form
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors: registerErrors },
+  } = useForm<RegisterCredentials>({
+    resolver: yupResolver(registerValidationSchema),
+  });
+
+  const [authModalView, setAuthModalView] = useState<"register" | "login">(
+    "register",
+  );
+
   const [products, setProducts] = useState<Product[]>([]);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -66,6 +90,9 @@ export default function MedicinePage() {
   const [error, setError] = useState<string | null>(null);
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isRegistering, setIsRegistering] = useState(false);
 
   const isDesktop = useSyncExternalStore(
     subscribeToDesktop,
@@ -138,11 +165,40 @@ export default function MedicinePage() {
     setCurrentPage(page);
   };
 
+  // Register user
+  const onRegisterSubmit: SubmitHandler<RegisterCredentials> = async (
+    values,
+  ) => {
+    try {
+      setIsRegistering(true);
+
+      await dispatch(registerUser(values)).unwrap();
+
+      reset();
+      setIsPasswordVisible(false);
+      setAuthModalView("login");
+
+      toast.success("Registration successful! Please log in.");
+    } catch {
+      toast.error("Registration failed. Please try again.");
+    } finally {
+      setIsRegistering(false);
+    }
+  };
+
+  // Close auth modal
+  const handleCloseAuthModal = () => {
+    setIsAuthModalOpen(false);
+    setAuthModalView("register");
+    reset();
+  };
+
   // Add product to cart
   const handleAddToCart = async (product: Product) => {
     if (!isInitialized || isCartLoading) return;
 
     if (!isAuthenticated) {
+      setAuthModalView("register");
       setIsAuthModalOpen(true);
       return;
     }
@@ -310,32 +366,24 @@ export default function MedicinePage() {
         )}
       </div>
 
-      <Modal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)}>
-        <div className={css.authModalContent}>
-          <h2 className={css.authModalTitle}>Authorization required</h2>
-
-          <p className={css.authModalText}>
-            Please log in or create an account to add products to your cart.
-          </p>
-
-          <div className={css.authModalButtons}>
-            <Link
-              className={css.authModalLogin}
-              href="/login"
-              onClick={() => setIsAuthModalOpen(false)}
-            >
-              Log in
-            </Link>
-
-            <Link
-              className={css.authModalRegister}
-              href="/register"
-              onClick={() => setIsAuthModalOpen(false)}
-            >
-              Register
-            </Link>
-          </div>
-        </div>
+      <Modal isOpen={isAuthModalOpen} onClose={handleCloseAuthModal}>
+        {authModalView === "register" ? (
+          <RegisterModal
+            register={register}
+            errors={registerErrors}
+            onSubmit={handleSubmit(onRegisterSubmit)}
+            isPasswordVisible={isPasswordVisible}
+            onTogglePassword={() => setIsPasswordVisible((prev) => !prev)}
+            onSwitchToLogin={() => {
+              setAuthModalView("login");
+              reset();
+              setIsPasswordVisible(false);
+            }}
+            isLoading={isRegistering}
+          />
+        ) : (
+          <LoginModal />
+        )}
       </Modal>
     </main>
   );
