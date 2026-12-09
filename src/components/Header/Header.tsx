@@ -34,7 +34,9 @@ const Header = () => {
 
   const getLinkClass = (href: string) => {
     const isActive =
-      pathname === href || (href === "/" && pathname === "/home");
+      pathname === href ||
+      (href === "/" && pathname === "/home") ||
+      (href === "/medicine" && pathname.startsWith("/product/"));
 
     return isActive ? `${css.navLink} ${css.activeLink}` : css.navLink;
   };
