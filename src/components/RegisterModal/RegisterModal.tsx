@@ -5,10 +5,10 @@ import toast from "react-hot-toast";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-import type { RegisterCredentials } from "@/types/auth";
+import type { RegisterFormValues } from "@/validation/authValidation";
+import { registerValidationSchema } from "@/validation/authValidation";
 import { useAppDispatch } from "@/redux/hooks";
 import { registerUser } from "@/redux/slices/authSlice";
-import { registerValidationSchema } from "@/validation/authValidation";
 
 import css from "./RegisterModal.module.css";
 
@@ -26,11 +26,12 @@ export default function RegisterModal({ onSwitchToLogin }: RegisterModalProps) {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterCredentials>({
+  } = useForm<RegisterFormValues>({
     resolver: yupResolver(registerValidationSchema),
+    mode: "onChange",
   });
 
-  const onRegisterSubmit: SubmitHandler<RegisterCredentials> = async (
+  const onRegisterSubmit: SubmitHandler<RegisterFormValues> = async (
     values,
   ) => {
     try {
