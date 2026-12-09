@@ -19,6 +19,7 @@ import { registerValidationSchema } from "@/validation/authValidation";
 import Modal from "@/components/Modal/Modal";
 import RegisterModal from "@/components/RegisterModal/RegisterModal";
 import LoginModal from "@/components/LoginModal/LoginModal";
+import MedicineList from "@/components/MedicineList/MedicineList";
 
 import css from "./MedicinePage.module.css";
 
@@ -273,58 +274,14 @@ export default function MedicinePage() {
           </button>
         </div>
 
-        {isLoading ? (
-          <p className={css.message}>Loading medicines...</p>
-        ) : error ? (
-          <p className={css.message}>{error}</p>
-        ) : products.length === 0 ? (
-          <p className={css.message}>Nothing was found for your request</p>
-        ) : (
-          <ul className={css.productsList}>
-            {products.map((product) => (
-              <li key={product._id} className={css.productCard}>
-                <div className={css.imageWrapper}>
-                  <img
-                    src={product.photo}
-                    alt={product.name}
-                    className={css.productImage}
-                  />
-                </div>
-
-                <div className={css.productInfo}>
-                  <div className={css.productText}>
-                    <div>
-                      <h2 className={css.productName}>{product.name}</h2>
-                      <p className={css.productBrand}>{product.brand}</p>
-                    </div>
-
-                    <p className={css.productPrice}>
-                      ${product.price.toFixed(2)}
-                    </p>
-                  </div>
-
-                  <div className={css.productBtns}>
-                    <button
-                      className={css.addToCartButton}
-                      type="button"
-                      onClick={() => handleAddToCart(product)}
-                      disabled={!isInitialized || isCartLoading}
-                    >
-                      Add to cart
-                    </button>
-
-                    <Link
-                      className={css.detailsButton}
-                      href={`/product/${product._id}`}
-                    >
-                      Details
-                    </Link>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <MedicineList
+          products={products}
+          isLoading={isLoading}
+          error={error}
+          isInitialized={isInitialized}
+          isCartLoading={isCartLoading}
+          onAddToCart={handleAddToCart}
+        />
 
         {!isLoading && !error && totalPages > 1 && (
           <div className={css.pagination}>
