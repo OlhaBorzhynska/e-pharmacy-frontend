@@ -183,7 +183,9 @@ export default function ProductPage() {
                     onClick={handleIncreaseQuantity}
                     aria-label="Increase quantity"
                   >
-                    +
+                    <svg width="20" height="20" aria-hidden="true">
+                      <use href="/icons/sprite.svg#icon-plus" />
+                    </svg>
                   </button>
 
                   <span className={css.quantity}>{quantity}</span>
@@ -195,7 +197,9 @@ export default function ProductPage() {
                     disabled={quantity === 1}
                     aria-label="Decrease quantity"
                   >
-                    −
+                    <svg width="20" height="20" aria-hidden="true">
+                      <use href="/icons/sprite.svg#icon-minus" />
+                    </svg>
                   </button>
                 </div>
 
