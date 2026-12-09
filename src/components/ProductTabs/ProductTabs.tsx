@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { getProductReviews } from "@/services/products/productsApi";
 import type {
   DescriptionBlock,
   ProductReview,
   ProductReviewsResponse,
 } from "@/types/product";
-
 import css from "./ProductTabs.module.css";
 
 interface ProductTabsProps {
@@ -18,17 +16,12 @@ interface ProductTabsProps {
 
 type Tab = "description" | "reviews";
 
-const REVIEWS_PER_PAGE = 3;
-
 export default function ProductTabs({
   productId,
   description,
 }: ProductTabsProps) {
   const [activeTab, setActiveTab] = useState<Tab>("description");
   const [reviews, setReviews] = useState<ProductReview[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
-  const [totalReviews, setTotalReviews] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,20 +35,12 @@ export default function ProductTabs({
         setIsLoading(true);
         setError(null);
 
-        const response: ProductReviewsResponse = await getProductReviews(
-          productId,
-          {
-            page: currentPage,
-            limit: REVIEWS_PER_PAGE,
-          },
-        );
+        const response: ProductReviewsResponse =
+          await getProductReviews(productId);
 
         if (!isActive) return;
 
         setReviews(response.data.reviews);
-        setCurrentPage(response.currentPage);
-        setTotalPages(response.totalPages);
-        setTotalReviews(response.totalReviews);
       } catch (error) {
         if (!isActive) return;
 
@@ -76,13 +61,7 @@ export default function ProductTabs({
     return () => {
       isActive = false;
     };
-  }, [activeTab, currentPage, productId]);
-
-  const handlePageChange = (page: number) => {
-    if (page < 1 || page > totalPages || page === currentPage) return;
-
-    setCurrentPage(page);
-  };
+  }, [activeTab, productId]);
 
   const formatDate = (date: string) =>
     new Date(date).toLocaleDateString("en-US", {
@@ -135,24 +114,11 @@ export default function ProductTabs({
               className={css.descriptionBlock}
               key={`${block.title}-${index}`}
             >
-              <h3 className={css.descriptionTitle}>{block.title}</h3>
-
               {block.text && (
-                <p className={css.descriptionText}>{block.text}</p>
-              )}
-
-              {block.sections.length > 0 && (
-                <div className={css.descriptionSections}>
-                  {block.sections.map((section, sectionIndex) => (
-                    <div
-                      className={css.descriptionItem}
-                      key={`${section.title}-${sectionIndex}`}
-                    >
-                      <h4 className={css.sectionTitle}>{section.title}</h4>
-                      <p className={css.descriptionText}>{section.text}</p>
-                    </div>
-                  ))}
-                </div>
+                <p className={css.descriptionText}>
+                  <span className={css.descriptionTitle}>{block.title}: </span>
+                  {block.text}
+                </p>
               )}
             </div>
           ))}
@@ -173,44 +139,66 @@ export default function ProductTabs({
           ) : reviews.length === 0 ? (
             <p className={css.statusMessage}>There are no reviews yet.</p>
           ) : (
-            <>
-              <ul className={css.reviewsList}>
-                {reviews.map((review) => (
-                  <li className={css.reviewItem} key={review._id}>
-                    <div className={css.reviewHeader}>
-                      <h3 className={css.reviewerName}>{review.name}</h3>
-                      <time
-                        className={css.reviewDate}
-                        dateTime={review.createdAt}
-                      >
-                        {formatDate(review.createdAt)}
-                      </time>
+            <ul className={css.reviewsList}>
+              {reviews.map((review) => (
+                <li className={css.reviewItem} key={review._id}>
+                  <div className={css.reviewHeader}>
+                    <div className={css.reviewerInfo}>
+                      <div className={css.avatar} aria-hidden="true">
+                        <svg className={css.icon} aria-hidden="true">
+                          <use href="/icons/sprite.svg#icon-contact" />
+                        </svg>
+                      </div>
+
+                      <div className={css.reviewerDetails}>
+                        <h3 className={css.reviewerName}>{review.name}</h3>
+
+                        <time
+                          className={css.reviewDate}
+                          dateTime={review.createdAt}
+                        >
+                          {formatDate(review.createdAt)}
+                        </time>
+                      </div>
                     </div>
 
                     <div
                       className={css.reviewRating}
                       aria-label={`Rating: ${review.rating} out of 5`}
                     >
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <span
-                          key={index}
-                          className={
-                            index < review.rating
-                              ? css.filledStar
-                              : css.emptyStar
-                          }
-                          aria-hidden="true"
-                        >
-                          ★
-                        </span>
-                      ))}
-                    </div>
+                      <span className={css.mobileRating} aria-hidden="true">
+                        <svg>
+                          <use href="/icons/sprite.svg#icon-Star" />
+                        </svg>{" "}
+                        <span>{review.rating}</span>
+                      </span>
 
-                    <p className={css.reviewText}>{review.testimonial}</p>
-                  </li>
-                ))}
-              </ul>
-            </>
+                      <span className={css.desktopRating} aria-hidden="true">
+                        {Array.from({ length: 5 }, (_, index) => (
+                          <span
+                            key={index}
+                            className={
+                              index < review.rating
+                                ? css.filledStar
+                                : css.emptyStar
+                            }
+                          >
+                            <svg>
+                              <use href="/icons/sprite.svg#icon-Star" />
+                            </svg>
+                          </span>
+                        ))}
+                        <span className={css.numberRating}>
+                          {review.rating}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className={css.reviewText}>{review.testimonial}</p>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       )}

@@ -151,13 +151,16 @@
   font-weight: 500;
   font-size: 14px;
   line-height: 1.29;
+  color: var(--color-accent);
+}
+
+.storeRating span {
   color: var(--color-text-primary);
 }
 
 .ratingIcon {
   width: 16px;
   height: 16px;
-  fill: #ffc531;
 }
 
 .status {

@@ -191,11 +191,13 @@
   .productLayout {
     flex-direction: row;
     gap: 20px;
+    align-items: flex-start;
   }
 
   .productOverview {
     flex-direction: column;
     gap: 20px;
+    flex: 0 0 364px;
   }
 
   .imageWrapper {
