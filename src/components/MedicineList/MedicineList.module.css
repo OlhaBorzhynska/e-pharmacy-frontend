@@ -4,6 +4,11 @@
   gap: 20px;
 }
 
+.productsList,
+.message {
+  min-height: 320px;
+}
+
 .productCard {
   display: flex;
   flex-direction: column;
@@ -125,6 +130,9 @@
 }
 
 .message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   color: var(--color-text-primary);
 }
@@ -133,6 +141,11 @@
   .productsList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px 13px;
+  }
+
+  .productsList,
+  .message {
+    min-height: 300px;
   }
 
   .imageWrapper {
@@ -158,6 +171,11 @@
   .productsList {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 21px 40px;
+  }
+
+  .productsList,
+  .message {
+    min-height: 280px;
   }
 
   .imageWrapper {
