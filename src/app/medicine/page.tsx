@@ -1,37 +1,22 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
 import toast from "react-hot-toast";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-
 import { getProducts } from "@/services/products/productsApi";
 import type { Product } from "@/types/product";
 import type { RegisterCredentials } from "@/types/auth";
-
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
 import { registerUser } from "@/redux/slices/authSlice";
-
 import { registerValidationSchema } from "@/validation/authValidation";
-
 import Modal from "@/components/Modal/Modal";
 import RegisterModal from "@/components/RegisterModal/RegisterModal";
 import LoginModal from "@/components/LoginModal/LoginModal";
 import MedicineList from "@/components/MedicineList/MedicineList";
-
+import MedicineFilters from "@/components/MedicineFilters/MedicineFilters";
 import css from "./MedicinePage.module.css";
-
-const PRODUCT_CATEGORIES = [
-  "Medicine",
-  "Heart",
-  "Head",
-  "Hand",
-  "Leg",
-  "Dental Care",
-  "Skin Care",
-];
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 1440px)";
 
@@ -62,7 +47,6 @@ export default function MedicinePage() {
     (state) => state.cart,
   );
 
-  // Registration form
   const {
     register,
     handleSubmit,
@@ -103,7 +87,6 @@ export default function MedicinePage() {
 
   const limit = isDesktop ? 12 : 9;
 
-  // Fetch products
   useEffect(() => {
     let isActive = true;
 
@@ -150,14 +133,12 @@ export default function MedicinePage() {
     };
   }, [currentPage, limit, appliedSearch, appliedCategory]);
 
-  // Apply filters
   const handleFilter = () => {
     setCurrentPage(1);
     setAppliedSearch(searchQuery.trim());
     setAppliedCategory(selectedCategory);
   };
 
-  // Change pagination page
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages || page === currentPage) {
       return;
@@ -166,7 +147,6 @@ export default function MedicinePage() {
     setCurrentPage(page);
   };
 
-  // Register user
   const onRegisterSubmit: SubmitHandler<RegisterCredentials> = async (
     values,
   ) => {
@@ -187,14 +167,12 @@ export default function MedicinePage() {
     }
   };
 
-  // Close auth modal
   const handleCloseAuthModal = () => {
     setIsAuthModalOpen(false);
     setAuthModalView("register");
     reset();
   };
 
-  // Add product to cart
   const handleAddToCart = async (product: Product) => {
     if (!isInitialized || isCartLoading) return;
 
@@ -241,38 +219,14 @@ export default function MedicinePage() {
       <div className="container">
         <h1 className={css.title}>Medicine</h1>
 
-        <div className={css.filters}>
-          <select
-            className={css.categorySelect}
-            value={selectedCategory}
-            onChange={(event) => setSelectedCategory(event.target.value)}
-          >
-            <option value="">Product category</option>
-
-            {PRODUCT_CATEGORIES.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
-
-          <input
-            className={css.searchInput}
-            type="text"
-            placeholder="Search medicine"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-          />
-
-          <button
-            className={css.filterButton}
-            type="button"
-            onClick={handleFilter}
-            disabled={isLoading}
-          >
-            Filter
-          </button>
-        </div>
+        <MedicineFilters
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          isLoading={isLoading}
+          onSearchChange={setSearchQuery}
+          onCategoryChange={setSelectedCategory}
+          onFilter={handleFilter}
+        />
 
         <MedicineList
           products={products}
