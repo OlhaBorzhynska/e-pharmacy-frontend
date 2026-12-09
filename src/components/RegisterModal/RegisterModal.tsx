@@ -1,29 +1,52 @@
-import type { FormEventHandler } from "react";
-import type { FieldErrors, UseFormRegister } from "react-hook-form";
+"use client";
+
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 import type { RegisterCredentials } from "@/types/auth";
+import { useAppDispatch } from "@/redux/hooks";
+import { registerUser } from "@/redux/slices/authSlice";
+import { registerValidationSchema } from "@/validation/authValidation";
 
 import css from "./RegisterModal.module.css";
 
 interface RegisterModalProps {
-  register: UseFormRegister<RegisterCredentials>;
-  errors: FieldErrors<RegisterCredentials>;
-  onSubmit: FormEventHandler<HTMLFormElement>;
-  isPasswordVisible: boolean;
-  onTogglePassword: () => void;
   onSwitchToLogin: () => void;
-  isLoading: boolean;
 }
 
-export default function RegisterModal({
-  register,
-  errors,
-  onSubmit,
-  isPasswordVisible,
-  onTogglePassword,
-  onSwitchToLogin,
-  isLoading,
-}: RegisterModalProps) {
+export default function RegisterModal({ onSwitchToLogin }: RegisterModalProps) {
+  const dispatch = useAppDispatch();
+
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isRegistering, setIsRegistering] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterCredentials>({
+    resolver: yupResolver(registerValidationSchema),
+  });
+
+  const onRegisterSubmit: SubmitHandler<RegisterCredentials> = async (
+    values,
+  ) => {
+    try {
+      setIsRegistering(true);
+
+      await dispatch(registerUser(values)).unwrap();
+
+      toast.success("Registration successful! Please log in.");
+      onSwitchToLogin();
+    } catch {
+      toast.error("Registration failed. Please try again.");
+    } finally {
+      setIsRegistering(false);
+    }
+  };
+
   return (
     <div className={css.container}>
       <h2 className={css.title}>Sign Up</h2>
@@ -32,7 +55,11 @@ export default function RegisterModal({
         Before proceeding, please register on our site.
       </p>
 
-      <form className={css.form} onSubmit={onSubmit} noValidate>
+      <form
+        className={css.form}
+        onSubmit={handleSubmit(onRegisterSubmit)}
+        noValidate
+      >
         <div className={css.fields}>
           <div className={css.field}>
             <input
@@ -90,7 +117,7 @@ export default function RegisterModal({
               <button
                 className={css.passwordToggle}
                 type="button"
-                onClick={onTogglePassword}
+                onClick={() => setIsPasswordVisible((prev) => !prev)}
                 aria-label={
                   isPasswordVisible ? "Hide password" : "Show password"
                 }
@@ -111,21 +138,18 @@ export default function RegisterModal({
           </div>
         </div>
 
-        <button className={css.submitButton} type="submit" disabled={isLoading}>
-          {isLoading ? "Signing up..." : "Sign Up"}
+        <button
+          className={css.submitButton}
+          type="submit"
+          disabled={isRegistering}
+        >
+          {isRegistering ? "Signing up..." : "Sign Up"}
         </button>
       </form>
 
-      <p className={css.loginText}>
-        Already have an account?{" "}
-        <button
-          className={css.loginButton}
-          type="button"
-          onClick={onSwitchToLogin}
-        >
-          Log in
-        </button>
-      </p>
+      <button className={css.loginText} type="button" onClick={onSwitchToLogin}>
+        Already have an account?
+      </button>
     </div>
   );
 }

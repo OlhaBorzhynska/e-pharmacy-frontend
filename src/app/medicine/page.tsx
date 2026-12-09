@@ -2,21 +2,19 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+
 import { getProducts } from "@/services/products/productsApi";
 import type { Product } from "@/types/product";
-import type { RegisterCredentials } from "@/types/auth";
+
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
-import { registerUser } from "@/redux/slices/authSlice";
-import { registerValidationSchema } from "@/validation/authValidation";
-import Modal from "@/components/Modal/Modal";
-import RegisterModal from "@/components/RegisterModal/RegisterModal";
-import LoginModal from "@/components/LoginModal/LoginModal";
+
 import MedicineList from "@/components/MedicineList/MedicineList";
 import MedicineFilters from "@/components/MedicineFilters/MedicineFilters";
 import Pagination from "@/components/Pagination/Pagination";
+import AuthModal from "@/components/AuthModal/AuthModal";
+import Modal from "@/components/Modal/Modal";
+
 import css from "./MedicinePage.module.css";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 1440px)";
@@ -48,19 +46,6 @@ export default function MedicinePage() {
     (state) => state.cart,
   );
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors: registerErrors },
-  } = useForm<RegisterCredentials>({
-    resolver: yupResolver(registerValidationSchema),
-  });
-
-  const [authModalView, setAuthModalView] = useState<"register" | "login">(
-    "register",
-  );
-
   const [products, setProducts] = useState<Product[]>([]);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -76,9 +61,6 @@ export default function MedicinePage() {
   const [error, setError] = useState<string | null>(null);
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const [isRegistering, setIsRegistering] = useState(false);
 
   const isDesktop = useSyncExternalStore(
     subscribeToDesktop,
@@ -148,37 +130,14 @@ export default function MedicinePage() {
     setCurrentPage(page);
   };
 
-  const onRegisterSubmit: SubmitHandler<RegisterCredentials> = async (
-    values,
-  ) => {
-    try {
-      setIsRegistering(true);
-
-      await dispatch(registerUser(values)).unwrap();
-
-      reset();
-      setIsPasswordVisible(false);
-      setAuthModalView("login");
-
-      toast.success("Registration successful! Please log in.");
-    } catch {
-      toast.error("Registration failed. Please try again.");
-    } finally {
-      setIsRegistering(false);
-    }
-  };
-
   const handleCloseAuthModal = () => {
     setIsAuthModalOpen(false);
-    setAuthModalView("register");
-    reset();
   };
 
   const handleAddToCart = async (product: Product) => {
     if (!isInitialized || isCartLoading) return;
 
     if (!isAuthenticated) {
-      setAuthModalView("register");
       setIsAuthModalOpen(true);
       return;
     }
@@ -249,23 +208,7 @@ export default function MedicinePage() {
       </div>
 
       <Modal isOpen={isAuthModalOpen} onClose={handleCloseAuthModal}>
-        {authModalView === "register" ? (
-          <RegisterModal
-            register={register}
-            errors={registerErrors}
-            onSubmit={handleSubmit(onRegisterSubmit)}
-            isPasswordVisible={isPasswordVisible}
-            onTogglePassword={() => setIsPasswordVisible((prev) => !prev)}
-            onSwitchToLogin={() => {
-              setAuthModalView("login");
-              reset();
-              setIsPasswordVisible(false);
-            }}
-            isLoading={isRegistering}
-          />
-        ) : (
-          <LoginModal />
-        )}
+        <AuthModal onClose={handleCloseAuthModal} />
       </Modal>
     </main>
   );
