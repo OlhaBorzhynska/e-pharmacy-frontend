@@ -10,49 +10,6 @@
   color: var(--color-text-primary);
 }
 
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.paginationButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid #e7e7e7;
-  border-radius: 50%;
-  background-color: var(--surface);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition:
-    color 250ms ease,
-    background-color 250ms ease,
-    border-color 250ms ease;
-}
-
-.paginationButton:hover:not(:disabled) {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.paginationButton:disabled {
-  cursor: default;
-}
-
-.paginationButton.activePage {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: #fff;
-}
-
 .authModalContent {
   display: flex;
   flex-direction: column;

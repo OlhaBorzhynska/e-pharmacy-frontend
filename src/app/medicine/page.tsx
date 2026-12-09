@@ -16,6 +16,7 @@ import RegisterModal from "@/components/RegisterModal/RegisterModal";
 import LoginModal from "@/components/LoginModal/LoginModal";
 import MedicineList from "@/components/MedicineList/MedicineList";
 import MedicineFilters from "@/components/MedicineFilters/MedicineFilters";
+import Pagination from "@/components/Pagination/Pagination";
 import css from "./MedicinePage.module.css";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 1440px)";
@@ -237,43 +238,13 @@ export default function MedicinePage() {
           onAddToCart={handleAddToCart}
         />
 
-        {!isLoading && !error && totalPages > 1 && (
-          <div className={css.pagination}>
-            <button
-              className={css.paginationButton}
-              type="button"
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-            >
-              Previous
-            </button>
-
-            {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-              (page) => (
-                <button
-                  key={page}
-                  className={`${css.paginationButton} ${
-                    page === currentPage ? css.activePage : ""
-                  }`}
-                  type="button"
-                  onClick={() => handlePageChange(page)}
-                  disabled={page === currentPage}
-                  aria-current={page === currentPage ? "page" : undefined}
-                >
-                  {page}
-                </button>
-              ),
-            )}
-
-            <button
-              className={css.paginationButton}
-              type="button"
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-            >
-              Next
-            </button>
-          </div>
+        {!isLoading && !error && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            visibleCount={isDesktop ? 3 : 2}
+            onPageChange={handlePageChange}
+          />
         )}
       </div>
 

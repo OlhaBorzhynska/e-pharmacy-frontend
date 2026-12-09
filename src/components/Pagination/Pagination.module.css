@@ -1,0 +1,120 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.arrowGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrowGroup:first-child {
+  margin-right: 17px;
+}
+
+.arrowGroup:last-child {
+  margin-left: 17px;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paginationButton,
+.paginationEllipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid rgba(29, 30, 33, 0.05);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.arrowGroup .paginationButton {
+  border-color: rgba(29, 30, 33, 0.2);
+}
+
+.paginationButton {
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    opacity 250ms ease;
+}
+
+.paginationButton:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.paginationButton.activePage {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  opacity: 1;
+}
+
+.paginationButton svg {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.rotatedArrow {
+  transform: rotate(180deg);
+}
+
+.pageButton,
+.paginationEllipsis {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.29;
+}
+
+.paginationButton:hover:not(:disabled):not(.activePage) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+@media screen and (min-width: 768px) {
+  .pagination {
+    margin-top: 80px;
+  }
+
+  .arrowGroup {
+    gap: 8px;
+  }
+
+  .arrowGroup:first-child {
+    margin-right: 24px;
+  }
+
+  .arrowGroup:last-child {
+    margin-left: 24px;
+  }
+
+  .pageNumbers {
+    gap: 10px;
+  }
+
+  .paginationButton,
+  .paginationEllipsis {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pageButton,
+  .paginationEllipsis {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+}

@@ -45,20 +45,9 @@
       <path fill="none" stroke="#59b17a" style="stroke: var(--color1, #59b17a)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2.4" d="M17.333 2.667l-11.875 14.25c-0.465 0.558-0.698 0.837-0.701 1.073-0.003 0.205 0.088 0.4 0.248 0.529 0.183 0.148 0.547 0.148 1.273 0.148h9.723l-1.333 10.667 11.875-14.251c0.465-0.558 0.698-0.837 0.701-1.073 0.003-0.205-0.088-0.4-0.248-0.529-0.183-0.148-0.547-0.148-1.273-0.148h-9.723l1.333-10.667z"></path>
     </symbol>
     <symbol id="icon-contact" viewBox="0 0 24 24">
-      <circle
-    cx="12"
-    cy="8"
-    r="3.5"
-    fill="none"
-    stroke="#fff"
-    stroke-width="1.7"
+      <circle cx="12" cy="8" r="3.5" fill="none" stroke="#fff" stroke-width="1.7"
   />
-      <path
-    d="M4.5 20c.6-4 3.2-6 7.5-6s6.9 2 7.5 6"
-    fill="none"
-    stroke="#fff"
-    stroke-width="1.7"
-    stroke-linecap="round"
+      <path d="M4.5 20c.6-4 3.2-6 7.5-6s6.9 2 7.5 6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"
   />
     </symbol>
     <symbol id="icon-eye" viewBox="0 0 32 32">
@@ -70,38 +59,25 @@
       <path fill="none" stroke="rgba(29, 30, 33, 0.6)" style="stroke: var(--color1, rgba(29, 30, 33, 0.6))" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2.0800" d="M1.333 1.333l29.333 29.333"></path>
     </symbol>
     <symbol id="icon-chevron-down" viewBox="0 0 32 32">
-      <path
-    fill="none"
-    stroke="currentColor"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke-miterlimit="4"
-    stroke-width="3"
-    d="M8 12l8 8 8-8"
+      <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M8 12l8 8 8-8"
   />
     </symbol>
     <symbol id="icon-search" viewBox="0 0 32 32">
-      <path
-    fill="none"
-    stroke="currentColor"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke-miterlimit="4"
-    stroke-width="3"
-    d="M25.333 14.667c0 5.891-4.776 10.667-10.667 10.667s-10.667-4.776-10.667-10.667c0-5.891 4.776-10.667 10.667-10.667s10.667 4.776 10.667 10.667z"
+      <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M25.333 14.667c0 5.891-4.776 10.667-10.667 10.667s-10.667-4.776-10.667-10.667c0-5.891 4.776-10.667 10.667-10.667s10.667 4.776 10.667 10.667z"
   />
-      <path
-    fill="none"
-    stroke="currentColor"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke-miterlimit="4"
-    stroke-width="3"
-    d="M27.999 27.999l-5.8-5.8"
+      <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M27.999 27.999l-5.8-5.8"
   />
     </symbol>
     <symbol id="icon-filter" viewBox="0 0 32 32">
       <path fill="none" stroke="#fff" style="stroke: var(--color1, #fff)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3.4286" d="M29.327 4h-26.667l10.667 12.613v8.72l5.333 2.667v-11.387l10.667-12.613z"></path>
+    </symbol>
+    <symbol id="icon-chevron-double-left" viewBox="0 0 16 16">
+      <path d="M7 3L2 8L7 13M14 3L9 8L14 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+  />
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 16 16">
+      <path d="M10 3L5 8L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+  />
     </symbol>
   </defs>
 </svg>
