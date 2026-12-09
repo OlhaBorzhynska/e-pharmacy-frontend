@@ -10,74 +10,6 @@
   color: var(--color-text-primary);
 }
 
-.authModalContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 32px 20px 24px;
-  text-align: center;
-}
-
-.authModalTitle {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.authModalText {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-text-primary);
-}
-
-.authModalButtons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.authModalLogin,
-.authModalRegister {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  border: 1px solid var(--primary);
-  border-radius: 30px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    background-color 250ms ease,
-    color 250ms ease;
-}
-
-.authModalLogin {
-  background-color: var(--primary);
-  color: #fff;
-}
-
-.authModalLogin:hover {
-  background-color: #3f9962;
-}
-
-.authModalRegister {
-  background-color: transparent;
-  color: var(--primary);
-}
-
-.authModalRegister:hover {
-  background-color: var(--primary);
-  color: #fff;
-}
-
 @media screen and (min-width: 768px) {
   .page {
     padding: 52px 0 120px;
@@ -85,20 +17,6 @@
 
   .title {
     margin-bottom: 32px;
-  }
-
-  .authModalContent {
-    width: 420px;
-    padding: 40px 32px 32px;
-  }
-
-  .authModalButtons {
-    flex-direction: row;
-  }
-
-  .authModalLogin,
-  .authModalRegister {
-    flex: 1;
   }
 }
 
@@ -109,9 +27,5 @@
 
   .title {
     margin-bottom: 40px;
-  }
-
-  .pagination {
-    margin-top: 56px;
   }
 }
