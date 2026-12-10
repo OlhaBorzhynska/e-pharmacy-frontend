@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Product } from "@/types/product";
+import Image from "next/image";
 import css from "./MedicineList.module.css";
 
 interface MedicineListProps {
@@ -38,10 +39,12 @@ export default function MedicineList({
       {products.map((product) => (
         <li key={product._id} className={css.productCard}>
           <div className={css.imageWrapper}>
-            <img
+            <Image
               src={product.photo}
               alt={product.name}
               className={css.productImage}
+              fill
+              sizes="(min-width: 1440px) 280px, (min-width: 768px) 226px, 335px"
             />
           </div>
 

@@ -3,14 +3,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
-
 import { getProductById } from "@/services/products/productsApi";
 import type { ProductDetailsResponse } from "@/types/product";
 import type { UpdateCartItem } from "@/types/cart";
-
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
-
+import Image from "next/image";
 import ProductTabs from "@/components/ProductTabs/ProductTabs";
 import Modal from "@/components/Modal/Modal";
 import AuthModal from "@/components/AuthModal/AuthModal";
@@ -155,10 +153,12 @@ export default function ProductPage() {
         <div className={css.productLayout}>
           <section className={css.productOverview}>
             <div className={css.imageWrapper}>
-              <img
+              <Image
                 className={css.image}
                 src={product.photo}
                 alt={product.name}
+                fill
+                sizes="(min-width: 1440px) 364px, (min-width: 768px) 364px, 335px"
               />
             </div>
 

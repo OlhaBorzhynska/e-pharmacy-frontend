@@ -1,7 +1,7 @@
 "use client";
 
 import toast from "react-hot-toast";
-
+import Image from "next/image";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
 import css from "./CartProducts.module.css";
@@ -54,10 +54,12 @@ export default function CartProducts() {
           <li key={product._id} className={css.item}>
             <article className={css.product}>
               <div className={css.imageWrapper}>
-                <img
+                <Image
                   className={css.image}
                   src={product.photo}
                   alt={product.name}
+                  fill
+                  sizes="(max-width: 360px) 68px, 76px"
                 />
               </div>
 
