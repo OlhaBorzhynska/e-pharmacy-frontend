@@ -122,8 +122,7 @@
   transition: background-color 250ms ease;
 }
 
-.submitButton:hover:not(:disabled),
-.submitButton:focus-visible {
+.submitButton:hover:not(:disabled) {
   background-color: #3f945f;
 }
 

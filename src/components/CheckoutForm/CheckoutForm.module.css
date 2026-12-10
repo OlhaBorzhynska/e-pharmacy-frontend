@@ -1,10 +1,12 @@
 .checkoutForm {
   width: 100%;
-  max-width: 440px;
-  padding: 28px;
-  background-color: #ffffff;
-  border-radius: 20px;
-  box-sizing: border-box;
+  padding: 20px 20px 40px;
+  background-color: var(--color-surface);
+  border-radius: 27px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .section {
@@ -13,147 +15,181 @@
 }
 
 .title {
-  margin: 0 0 10px;
-  color: #262626;
-  font-size: 18px;
+  margin-bottom: 12px;
   font-weight: 600;
-  line-height: 1.3;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
 }
 
 .description {
-  margin: 0 0 20px;
-  color: #888888;
-  font-size: 14px;
+  max-width: 295px;
   font-weight: 400;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.28571;
+  color: #6a6a6f;
 }
 
 .fields {
+  margin-top: 40px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .label {
-  padding-left: 12px;
-  color: #262626;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.2;
+  padding-left: 18px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.29;
+  color: var(--color-text-primary);
 }
 
 .input {
   width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid #dedede;
-  border-radius: 24px;
+  border: 1px solid rgba(29, 30, 33, 0.2);
+  border-radius: 60px;
+  height: 44px;
   outline: none;
-  background-color: #ffffff;
-  color: #262626;
-  font-family: inherit;
-  font-size: 13px;
+  background-color: transparent;
+  padding: 13px 18px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
   transition: border-color 250ms ease;
-  box-sizing: border-box;
 }
 
 .input::placeholder {
-  color: #999999;
+  font-weight: 400;
   font-size: 12px;
+  line-height: 1.5;
+  color: rgba(29, 30, 33, 0.6);
 }
 
-.input:focus {
-  border-color: #59b586;
+.input:focus-visible,
+.input:hover {
+  border-color: var(--color-primary);
 }
 
 .input[aria-invalid="true"] {
-  border-color: #e05252;
+  border-color: var(--color-error);
 }
 
 .error {
-  margin: 2px 0 0;
-  padding-left: 12px;
-  color: #e05252;
-  font-size: 11px;
+  margin-top: -4px;
+  padding-left: 18px;
+  color: var(--color-error);
+  font-size: 10px;
   line-height: 1.3;
 }
 
 .divider {
   width: 100%;
   height: 1px;
-  margin: 28px 0;
   border: none;
-  background-color: #ededed;
+  background: rgba(29, 30, 33, 0.1);
 }
 
 .paymentOptions {
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .radioLabel {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   width: fit-content;
-  color: #555555;
-  font-size: 13px;
-  line-height: 1.2;
+  color: rgba(29, 30, 33, 0.6);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.29;
   cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.radioLabel:has(.radio:checked) {
+  color: var(--color-text-primary);
 }
 
 .radio {
-  width: 16px;
-  height: 16px;
+  appearance: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
   margin: 0;
-  accent-color: #59b586;
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  background-color: transparent;
   cursor: pointer;
+}
+
+.radio:checked::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.radio:focus-visible,
+.radio:hover {
+  outline: 2px solid rgba(89, 177, 122, 0.3);
+  outline-offset: 3px;
 }
 
 .total {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  margin-bottom: 20px;
-  padding: 0 16px;
-  border-radius: 10px;
-  background-color: #e8f3ef;
-  color: #262626;
-  font-size: 14px;
+  border-radius: 8px;
+  width: 100%;
+  height: 50px;
+  margin: 20px 0;
+  padding: 14px 18px;
+  background-color: #e7f1ed;
   font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
 }
 
 .submitButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: fit-content;
-  min-width: 150px;
-  min-height: 48px;
-  padding: 0 24px;
+  border-radius: 60px;
+  padding: 13px 32px;
+  width: 141px;
+  height: 44px;
   border: none;
-  border-radius: 30px;
-  background-color: #59b586;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 14px;
+  background-color: var(--color-primary);
   font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color 250ms ease,
-    opacity 250ms ease;
+  font-size: 14px;
+  line-height: 1.28571;
+  color: var(--color-surface);
+  transition: background-color 250ms ease;
 }
 
 .submitButton:hover:not(:disabled) {
-  background-color: #429c70;
+  background-color: #3f945f;
+}
+
+.submitButton:hover,
+.submitButton:focus-visible {
+  background-color: #3f945f;
 }
 
 .submitButton:disabled {
@@ -161,41 +197,47 @@
   cursor: not-allowed;
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (min-width: 768px) {
   .checkoutForm {
-    padding: 22px 16px;
-    border-radius: 18px;
+    padding: 40px 78px;
   }
 
   .title {
-    font-size: 16px;
+    margin-bottom: 14px;
+    font-size: 20px;
   }
 
   .description {
-    font-size: 12px;
-    margin-bottom: 16px;
+    max-width: 548px;
+    font-size: 16px;
+    line-height: 1.25;
   }
 
   .fields {
-    gap: 12px;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 20px 14px;
   }
 
   .input {
-    height: 42px;
+    width: 260px;
   }
 
-  .divider {
-    margin: 24px 0;
+  .error {
+    font-size: 12px;
   }
 
   .total {
-    min-height: 44px;
-    font-size: 13px;
+    height: 65px;
+    padding: 20px;
+    font-size: 18px;
   }
+}
 
-  .submitButton {
-    min-height: 44px;
-    min-width: 135px;
-    font-size: 13px;
+@media screen and (min-width: 1440px) {
+  .checkoutForm {
+    padding: 40px;
+    width: 628px;
+    flex-shrink: 0;
   }
 }

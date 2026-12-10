@@ -28,6 +28,7 @@ export default function CheckoutForm() {
     formState: { errors },
   } = useForm<CheckoutCredentials>({
     resolver: yupResolver(checkoutValidationSchema),
+    mode: "onChange",
     defaultValues: {
       name: "",
       email: "",
