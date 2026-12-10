@@ -1,0 +1,201 @@
+.checkoutForm {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0 0 10px;
+  color: #262626;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.description {
+  margin: 0 0 20px;
+  color: #888888;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  padding-left: 12px;
+  color: #262626;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #dedede;
+  border-radius: 24px;
+  outline: none;
+  background-color: #ffffff;
+  color: #262626;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 250ms ease;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: #999999;
+  font-size: 12px;
+}
+
+.input:focus {
+  border-color: #59b586;
+}
+
+.input[aria-invalid="true"] {
+  border-color: #e05252;
+}
+
+.error {
+  margin: 2px 0 0;
+  padding-left: 12px;
+  color: #e05252;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 28px 0;
+  border: none;
+  background-color: #ededed;
+}
+
+.paymentOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.radio {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #59b586;
+  cursor: pointer;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: #e8f3ef;
+  color: #262626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 150px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 30px;
+  background-color: #59b586;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    opacity 250ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: #429c70;
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media screen and (max-width: 480px) {
+  .checkoutForm {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .fields {
+    gap: 12px;
+  }
+
+  .input {
+    height: 42px;
+  }
+
+  .divider {
+    margin: 24px 0;
+  }
+
+  .total {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .submitButton {
+    min-height: 44px;
+    min-width: 135px;
+    font-size: 13px;
+  }
+}

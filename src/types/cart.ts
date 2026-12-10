@@ -3,6 +3,7 @@ export interface CartProduct {
   name: string;
   photo: string;
   price: number;
+  brand?: string;
 }
 
 export interface CartItem {

@@ -1,0 +1,48 @@
+.page {
+  padding: 39px 0 80px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.14;
+  color: var(--color-text-primary);
+  margin-bottom: 60px;
+}
+
+.cartContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+@media screen and (min-width: 768px) {
+  .page {
+    padding: 52px 0 120px;
+  }
+
+  .title {
+    margin-bottom: 32px;
+  }
+
+  .cartContainer {
+    gap: 64px;
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .page {
+    padding-top: 72px;
+  }
+
+  .title {
+    margin-bottom: 40px;
+  }
+
+  .cartContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 96px;
+  }
+}
