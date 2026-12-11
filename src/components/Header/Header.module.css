@@ -54,6 +54,26 @@
   gap: 8px;
 }
 
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileHeaderActions {
+  display: flex;
+  align-items: center;
+}
+
+.desktopHeaderActions {
+  display: none;
+}
+
+.homeHeader .userAvatar {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
 .cartButton {
   position: relative;
   display: flex;
@@ -76,8 +96,8 @@
 
 .cartBadge {
   position: absolute;
-  top: -5px;
-  right: -5px;
+  top: -2px;
+  right: -2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,6 +108,12 @@
   font-size: 12px;
   color: var(--color-primary);
   background-color: var(--color-primary-light);
+}
+
+.homeHeader .cartBadge {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
 }
 
 .userAvatar {
@@ -408,6 +434,28 @@
 
   .backdrop {
     display: none;
+  }
+
+  .headerControls {
+    display: none;
+  }
+
+  .mobileHeaderActions {
+    display: none;
+  }
+
+  .desktopHeaderActions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .menu > .authLinks {
+    margin-left: auto;
+  }
+
+  .desktopHeaderActions + .authLinks {
+    margin-left: 12px;
   }
 
   .menu {
