@@ -26,11 +26,8 @@ const Provider = ({ children }: ProviderProps) => {
 
       try {
         await store.dispatch(fetchCurrentUser()).unwrap();
-
-        await store.dispatch(fetchCart());
-      } catch (error) {
-        console.error("Failed to restore authentication:", error);
-      }
+        await store.dispatch(fetchCart()).unwrap();
+      } catch {}
     };
 
     initializeAuth();

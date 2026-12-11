@@ -11,6 +11,7 @@ import {
 } from "@/validation/authValidation";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { loginUser } from "@/redux/slices/authSlice";
+import { fetchCart } from "@/redux/slices/cartSlice";
 
 import css from "./LoginModal.module.css";
 
@@ -41,6 +42,7 @@ export default function LoginModal({
   const onLoginSubmit: SubmitHandler<LoginFormValues> = async (values) => {
     try {
       await dispatch(loginUser(values)).unwrap();
+      await dispatch(fetchCart()).unwrap();
 
       toast.success("Welcome back!");
       onClose();

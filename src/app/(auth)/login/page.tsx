@@ -9,6 +9,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import toast from "react-hot-toast";
 
 import { loginUser } from "@/redux/slices/authSlice";
+import { fetchCart } from "@/redux/slices/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   loginValidationSchema,
@@ -37,6 +38,7 @@ export default function LoginPage() {
   const onSubmit = async (values: LoginFormValues) => {
     try {
       await dispatch(loginUser(values)).unwrap();
+      await dispatch(fetchCart()).unwrap();
 
       toast.success("Welcome back!");
       router.push("/");
