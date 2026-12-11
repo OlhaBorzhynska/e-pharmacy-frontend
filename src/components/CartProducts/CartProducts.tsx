@@ -47,8 +47,6 @@ export default function CartProducts() {
 
   return (
     <section className={css.cart}>
-      <h2 className={css.title}>Cart products</h2>
-
       <ul className={css.list}>
         {items.map(({ product, quantity }) => (
           <li key={product._id} className={css.item}>
@@ -64,13 +62,19 @@ export default function CartProducts() {
               </div>
 
               <div className={css.details}>
-                <h3 className={css.name}>{product.name}</h3>
+                <div className={css.textWrapper}>
+                  <div className={css.nameBrandWrapper}>
+                    <h3 className={css.name}>{product.name}</h3>
 
-                {product.brand && <p className={css.brand}>{product.brand}</p>}
+                    {product.brand && (
+                      <p className={css.brand}>{product.brand}</p>
+                    )}
+                  </div>
 
-                <p className={css.price}>
-                  ${(product.price * quantity).toFixed(2)}
-                </p>
+                  <p className={css.price}>
+                    ${(product.price * quantity).toFixed(2)}
+                  </p>
+                </div>
 
                 <div className={css.actions}>
                   <div className={css.quantity}>
@@ -82,7 +86,9 @@ export default function CartProducts() {
                         handleQuantityChange(product._id, quantity + 1)
                       }
                     >
-                      +
+                      <svg width="18" height="18" aria-hidden="true">
+                        <use href="/icons/sprite.svg#icon-plus" />
+                      </svg>
                     </button>
 
                     <span>{quantity}</span>
@@ -95,7 +101,9 @@ export default function CartProducts() {
                         handleQuantityChange(product._id, quantity - 1)
                       }
                     >
-                      −
+                      <svg width="18" height="18" aria-hidden="true">
+                        <use href="/icons/sprite.svg#icon-minus" />
+                      </svg>
                     </button>
                   </div>
 
