@@ -92,6 +92,13 @@
   display: none;
 }
 
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
 @media screen and (min-width: 768px) {
   .section {
     padding: 60px 0 120px;

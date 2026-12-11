@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import Image from "next/image";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { updateCartItems } from "@/redux/slices/cartSlice";
+import Loader from "@/components/Loader/Loader";
 import css from "./CartProducts.module.css";
 
 export default function CartProducts() {
@@ -42,7 +43,7 @@ export default function CartProducts() {
   };
 
   if (items.length === 0) {
-    return <p className={css.empty}>Your cart is empty.</p>;
+    return <p className="statusMessage">Your cart is empty.</p>;
   }
 
   return (

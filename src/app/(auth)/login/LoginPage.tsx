@@ -17,6 +17,7 @@ import {
 } from "@/validation/authValidation";
 
 import css from "./LoginPage.module.css";
+import Loader from "@/components/Loader/Loader";
 
 export default function LoginPage() {
   const dispatch = useAppDispatch();
@@ -141,7 +142,7 @@ export default function LoginPage() {
                 type="submit"
                 disabled={isLoading}
               >
-                {isLoading ? "Logging in..." : "Log in"}
+                {isLoading ? <Loader size="small" color="white" /> : "Log in"}
               </button>
 
               <Link href="/register" className={css.registerText}>

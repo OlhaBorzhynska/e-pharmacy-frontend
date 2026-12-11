@@ -131,13 +131,11 @@
   background-color: #3f945f;
 }
 
-.message {
+.loaderWrapper {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   min-height: 300px;
-  color: var(--color-text-primary);
-  text-align: center;
 }
 
 @media screen and (min-width: 768px) {
@@ -177,6 +175,10 @@
 
   .price {
     font-size: 20px;
+  }
+
+  .loaderWrapper {
+    min-height: 500px;
   }
 }
 

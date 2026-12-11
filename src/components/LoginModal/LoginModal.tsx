@@ -14,6 +14,7 @@ import { loginUser } from "@/redux/slices/authSlice";
 import { fetchCart } from "@/redux/slices/cartSlice";
 
 import css from "./LoginModal.module.css";
+import Loader from "../Loader/Loader";
 
 interface LoginModalProps {
   onSwitchToRegister: () => void;
@@ -122,7 +123,7 @@ export default function LoginModal({
         </div>
 
         <button className={css.submitButton} type="submit" disabled={isLoading}>
-          {isLoading ? "Logging in..." : "Log in"}
+          {isLoading ? <Loader size="small" color="white" /> : "Log in"}
         </button>
       </form>
 

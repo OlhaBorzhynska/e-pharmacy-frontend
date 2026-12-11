@@ -16,6 +16,7 @@ import {
 
 import css from "./RegisterPage.module.css";
 import { useState } from "react";
+import Loader from "@/components/Loader/Loader";
 
 export default function RegisterPage() {
   const dispatch = useAppDispatch();
@@ -162,7 +163,7 @@ export default function RegisterPage() {
                 type="submit"
                 disabled={isLoading}
               >
-                {isLoading ? "Registering..." : "Register"}
+                {isLoading ? <Loader size="small" color="white" /> : "Register"}
               </button>
 
               <Link href="/login" className={css.loginText}>

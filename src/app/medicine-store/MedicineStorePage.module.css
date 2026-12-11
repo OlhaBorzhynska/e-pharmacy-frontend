@@ -191,6 +191,13 @@
   background-color: rgba(232, 80, 80, 0.1);
 }
 
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
 @media screen and (min-width: 768px) {
   .page {
     padding: 52px 0 120px;
@@ -218,6 +225,10 @@
 
   .visitButton {
     padding: 10px 10px;
+  }
+
+  .loaderWrapper {
+    min-height: 500px;
   }
 }
 

@@ -195,15 +195,11 @@
   color: #6a6a6f;
 }
 
-.statusMessage,
-.errorMessage {
-  color: var(--color-text-primary);
-  font-size: 14px;
-  text-align: center;
-}
-
-.errorMessage {
-  color: var(--color-error);
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
 }
 
 @media (min-width: 768px) {

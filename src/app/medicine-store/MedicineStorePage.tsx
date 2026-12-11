@@ -6,6 +6,7 @@ import { getStores } from "@/services/stores/storesApi";
 import type { Store } from "@/types/store";
 
 import css from "./MedicineStorePage.module.css";
+import Loader from "@/components/Loader/Loader";
 
 const MedicineStorePage = () => {
   const [stores, setStores] = useState<Store[]>([]);
@@ -67,12 +68,16 @@ const MedicineStorePage = () => {
       <div className="container">
         <h1 className={css.title}>Medicine store</h1>
 
-        {isLoading && <p className={css.message}>Loading medicine stores...</p>}
+        {isLoading && (
+          <div className={css.loaderWrapper}>
+            <Loader size="large" color="green" />
+          </div>
+        )}
 
-        {!isLoading && error && <p className={css.message}>{error}</p>}
+        {!isLoading && error && <p className="statusMessage">{error}</p>}
 
         {!isLoading && !error && stores.length === 0 && (
-          <p className={css.message}>No medicine stores found.</p>
+          <p className="statusMessage">No medicine stores found.</p>
         )}
 
         {!isLoading && !error && stores.length > 0 && (

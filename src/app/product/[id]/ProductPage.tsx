@@ -11,6 +11,7 @@ import Image from "next/image";
 import ProductTabs from "@/components/ProductTabs/ProductTabs";
 import Modal from "@/components/Modal/Modal";
 import AuthModal from "@/components/AuthModal/AuthModal";
+import Loader from "@/components/Loader/Loader";
 
 import css from "./ProductPage.module.css";
 
@@ -133,15 +134,19 @@ export default function ProductPage({ id }: ProductPageProps) {
   };
 
   if (isLoading) {
-    return <main className={css.page}>Loading product...</main>;
+    return (
+      <main className={css.page}>
+        <div className={css.loaderWrapper}>
+          <Loader size="large" color="green" />
+        </div>
+      </main>
+    );
   }
 
   if (error || !productData) {
     return (
       <main className={css.page}>
-        <div className="container">
-          <p className={css.message}>{error || "Product not found."}</p>
-        </div>
+        <p className="statusMessage">{error || "Product not found."}</p>
       </main>
     );
   }
@@ -210,7 +215,11 @@ export default function ProductPage({ id }: ProductPageProps) {
                   onClick={handleAddToCart}
                   disabled={!isInitialized || isCartLoading}
                 >
-                  {isCartLoading ? "Adding..." : "Add to cart"}
+                  {isCartLoading ? (
+                    <Loader size="small" color="white" />
+                  ) : (
+                    "Add to cart"
+                  )}
                 </button>
               </div>
             </div>

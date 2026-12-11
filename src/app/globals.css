@@ -6,10 +6,23 @@
   margin: 0 auto;
 }
 
+.statusMessage {
+  padding: 24px 0;
+  margin: 0 auto;
+  text-align: center;
+  color: #929292;
+  font-size: 14px;
+}
+
 @media screen and (min-width: 768px) {
   .container {
     width: calc(100% - 64px);
     max-width: 704px;
+  }
+
+  .statusMessage {
+    padding: 32px 0;
+    font-size: 16px;
   }
 }
 

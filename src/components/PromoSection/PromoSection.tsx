@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { getNearestStores } from "@/services/stores/storesApi";
 import type { Store } from "@/types/store";
+import Loader from "@/components/Loader/Loader";
 
 import css from "./PromoSection.module.css";
 
@@ -83,12 +84,16 @@ const PromoSection = () => {
             </p>
           </div>
 
-          {isLoading && <p>Loading stores...</p>}
+          {isLoading && (
+            <div className={css.loaderWrapper}>
+              <Loader />
+            </div>
+          )}
 
-          {error && <p>{error}</p>}
+          {error && <p className="statusMessage">{error}</p>}
 
           {!isLoading && !error && stores.length === 0 && (
-            <p>No medicine stores found.</p>
+            <p className="statusMessage">No medicine stores found.</p>
           )}
 
           {!isLoading && !error && stores.length > 0 && (

@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { getCustomerReviews } from "@/services/reviews/reviewsApi";
 import type { CustomerReview } from "@/types/review";
-
+import Loader from "@/components/Loader/Loader";
 import css from "./ReviewsSection.module.css";
 
 const ReviewsSection = () => {
@@ -37,11 +36,17 @@ const ReviewsSection = () => {
           </p>
         </div>
 
-        {isLoading && <p>Loading reviews...</p>}
+        {isLoading && (
+          <div className={css.loaderWrapper}>
+            <Loader />
+          </div>
+        )}
 
-        {!isLoading && error && <p>{error}</p>}
+        {!isLoading && error && <p className="statusMessage">{error}</p>}
 
-        {!isLoading && !error && reviews.length === 0 && <p>No reviews yet.</p>}
+        {!isLoading && !error && reviews.length === 0 && (
+          <p className="statusMessage">No reviews yet.</p>
+        )}
 
         {!isLoading && !error && reviews.length > 0 && (
           <ul className={css.reviewsList}>

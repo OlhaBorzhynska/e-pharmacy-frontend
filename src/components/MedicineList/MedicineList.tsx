@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Product } from "@/types/product";
 import Image from "next/image";
 import css from "./MedicineList.module.css";
+import Loader from "@/components/Loader/Loader";
 
 interface MedicineListProps {
   products: Product[];
@@ -23,15 +24,19 @@ export default function MedicineList({
   onAddToCart,
 }: MedicineListProps) {
   if (isLoading) {
-    return <p className={css.message}>Loading medicines...</p>;
+    return (
+      <div className={css.loaderWrapper}>
+        <Loader size="large" color="green" />
+      </div>
+    );
   }
 
   if (error) {
-    return <p className={css.message}>{error}</p>;
+    return <p className="statusMessage">{error}</p>;
   }
 
   if (products.length === 0) {
-    return <p className={css.message}>Nothing was found for your request</p>;
+    return <p className="statusMessage">Nothing was found for your request</p>;
   }
 
   return (

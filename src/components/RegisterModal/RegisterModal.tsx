@@ -11,6 +11,7 @@ import { useAppDispatch } from "@/redux/hooks";
 import { registerUser } from "@/redux/slices/authSlice";
 
 import css from "./RegisterModal.module.css";
+import Loader from "../Loader/Loader";
 
 interface RegisterModalProps {
   onSwitchToLogin: () => void;
@@ -144,7 +145,7 @@ export default function RegisterModal({ onSwitchToLogin }: RegisterModalProps) {
           type="submit"
           disabled={isRegistering}
         >
-          {isRegistering ? "Signing up..." : "Sign Up"}
+          {isRegistering ? <Loader size="small" color="white" /> : "Sign Up"}
         </button>
       </form>
 

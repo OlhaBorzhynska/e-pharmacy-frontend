@@ -8,6 +8,7 @@ import type {
   ProductReviewsResponse,
 } from "@/types/product";
 import css from "./ProductTabs.module.css";
+import Loader from "@/components/Loader/Loader";
 
 interface ProductTabsProps {
   productId: string;
@@ -133,11 +134,13 @@ export default function ProductTabs({
           aria-labelledby="reviews-tab"
         >
           {isLoading ? (
-            <p className={css.statusMessage}>Loading reviews...</p>
+            <div className={css.loaderWrapper}>
+              <Loader />
+            </div>
           ) : error ? (
-            <p className={css.errorMessage}>{error}</p>
+            <p className="statusMessage">{error}</p>
           ) : reviews.length === 0 ? (
-            <p className={css.statusMessage}>There are no reviews yet.</p>
+            <p className="statusMessage">There are no reviews yet.</p>
           ) : (
             <ul className={css.reviewsList}>
               {reviews.map((review) => (

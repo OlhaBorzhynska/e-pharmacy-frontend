@@ -9,6 +9,7 @@ import { checkoutCart } from "@/redux/slices/cartSlice";
 import { checkoutValidationSchema } from "@/validation/cartValidation";
 import type { CheckoutCredentials } from "@/types/cart";
 import css from "./CheckoutForm.module.css";
+import Loader from "../Loader/Loader";
 
 export default function CheckoutForm() {
   const dispatch = useAppDispatch();
@@ -192,7 +193,7 @@ export default function CheckoutForm() {
           type="submit"
           disabled={isLoading || items.length === 0}
         >
-          {isLoading ? "Placing order..." : "Place order"}
+          {isLoading ? <Loader size="small" color="white" /> : "Place order"}
         </button>
       </section>
     </form>
