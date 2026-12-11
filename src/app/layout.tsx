@@ -13,13 +13,40 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL("https://e-pharmacy-frontend-psi.vercel.app"),
+
   title: {
     default: "E-Pharmacy",
     template: "%s | E-Pharmacy",
   },
+
   description:
     "Your medication delivered. Say goodbye to all your healthcare worries with us.",
+
+  openGraph: {
+    title: "E-Pharmacy",
+    description:
+      "Your medication delivered. Say goodbye to all your healthcare worries with us.",
+    url: "/",
+    siteName: "E-Pharmacy",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "E-Pharmacy - Your medication delivered",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "E-Pharmacy",
+    description:
+      "Your medication delivered. Say goodbye to all your healthcare worries with us.",
+    images: ["/images/og-image.png"],
+  },
 };
 
 export default function RootLayout({
