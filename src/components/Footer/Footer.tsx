@@ -48,7 +48,7 @@ const Footer = () => {
               <ul className={css.socialList}>
                 <li>
                   <a
-                    href="https://www.facebook.com/goITclub/"
+                    href="https://www.facebook.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Facebook"
@@ -61,7 +61,7 @@ const Footer = () => {
 
                 <li>
                   <a
-                    href="https://www.instagram.com/goitclub/"
+                    href="https://www.instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -74,7 +74,7 @@ const Footer = () => {
 
                 <li>
                   <a
-                    href="https://www.youtube.com/c/GoIT"
+                    href="https://www.youtube.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
