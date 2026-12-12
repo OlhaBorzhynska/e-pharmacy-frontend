@@ -1,7 +1,7 @@
 # 💊 E-Pharmacy
 
 <p align="center">
-  <img src="public/images/e-pharmacy-og.png" alt="E-Pharmacy" width="80%">
+  <img src="public/images/og-image.png" alt="E-Pharmacy" width="80%">
 </p>
 
 ---
@@ -77,7 +77,7 @@ The project was developed as a personal portfolio project to demonstrate full-st
 
 **💊 Medicine Catalog**
 
-<p>   <img src="public/images/preview/medicine-page-preview.webp" alt="Medicine Catalog" width="60%"> </p>
+<p><img src="public/images/preview/medicine-page-preview.webp" alt="Medicine Catalog" width="60%"></p>
 
 - Display medicines fetched from the backend.
 - Browse products across different categories.
@@ -107,7 +107,7 @@ The project was developed as a personal portfolio project to demonstrate full-st
 
 **🛒 Shopping Cart**
 
-<p>   <img src="public/images/preview/cart-preview.webp" alt="Shopping Cart" width="60%"> </p>
+<p>   <img src="public/images/preview/cart-preview.webp" alt="Shopping Cart" width="40%"> </p>
 
 - Display products added to the user's cart.
 - Retrieve cart data from the backend.
@@ -124,7 +124,7 @@ The project was developed as a personal portfolio project to demonstrate full-st
 
 **📝 Checkout**
 
-<p>   <img src="public/images/preview/checkout-preview.webp" alt="Checkout" width="60%"> </p>
+<p>   <img src="public/images/preview/checkout-preview.webp" alt="Checkout" width="40%"> </p>
 
 - Shipping information form.
 - Collect customer name, email, phone number, and delivery address.
@@ -141,7 +141,7 @@ The project was developed as a personal portfolio project to demonstrate full-st
 
 **⭐ Customer Reviews**
 
-<p>   <img src="public/images/preview/reviews-preview.webp" alt="Customer Reviews" width="60%"> </p>
+<p>   <img src="public/images/preview/reviews-preview.webp" alt="Customer Reviews" width="40%"> </p>
 
 - Fetch customer reviews from the backend.
 - Display customer feedback and ratings.
@@ -170,7 +170,7 @@ The project was developed as a personal portfolio project to demonstrate full-st
 
 **🔌 Backend Integration**
 
-The application uses a custom [REST API](https://e-pharmacy-backend-kml7.onrender.com) built with Node.js, Express.js, TypeScript, and MongoDB.
+The application uses a custom [REST API](https://github.com/OlhaBorzhynska/e-pharmacy-backend) built with Node.js, Express.js, TypeScript, and MongoDB.
 
 The backend handles:
 
